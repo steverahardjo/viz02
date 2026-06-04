@@ -7,7 +7,7 @@
     "fontWeight": "bold",
     "fontSize": 18
   },
-  "background": "#1a1a25",
+  "background": "#ffffff",
   "data": {
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/new_isotype.csv"
   },
@@ -48,14 +48,14 @@
   "height": 450,
   "config": {
     "axis": {
-      "labelColor": "#9494a8",
-      "titleColor": "#9494a8",
-      "gridColor": "#2d2d3f",
-      "domainColor": "#2d2d3f"
+      "labelColor": "#636366",
+      "titleColor": "#636366",
+      "gridColor": "#e5e5ea",
+      "domainColor": "#e5e5ea"
     },
     "legend": {
-      "labelColor": "#9494a8",
-      "titleColor": "#9494a8"
+      "labelColor": "#636366",
+      "titleColor": "#636366"
     }
   }
 }

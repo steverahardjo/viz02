@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "description": "Sankey: Gender → State arrival flows",
-  "background": "#1a1a25",
+  "background": "#ffffff",
   "width": 780,
   "height": 520,
   "padding": { "top": 40, "bottom": 20, "left": 30, "right": 30 },
@@ -204,10 +204,10 @@
           "y": { "scale": "y", "field": "y0" },
           "y2": { "scale": "y", "field": "y1" },
           "fill": {
-            "signal": "datum.stack === 'stk1' ? scale('genderColor', datum.grpId) : '#3d3d5c'"
+            "signal": "datum.stack === 'stk1' ? scale('genderColor', datum.grpId) : '#d1d1d6'"
           },
           "opacity": { "value": 0.85 },
-          "stroke": { "value": "#1a1a25" },
+          "stroke": { "value": "#ffffff" },
           "strokeWidth": { "value": 1 },
           "tooltip": {
             "signal": "datum.grpId + ': ' + format(datum.total, ',.0f') + ' arrivals'"
@@ -244,7 +244,7 @@
           "align": { "value": "center" },
           "baseline": { "value": "middle" },
           "text": { "field": "grpId" },
-          "fill": { "value": "#e4e4ec" },
+          "fill": { "value": "#363640" },
           "fontSize": { "value": 16 },
           "fontWeight": { "value": "bold" }
         }
@@ -261,7 +261,7 @@
           "align": { "value": "center" },
           "baseline": { "value": "middle" },
           "text": { "field": "grpId" },
-          "fill": { "value": "#e4e4ec" },
+          "fill": { "value": "#363640" },
           "fontSize": { "value": 13 },
           "fontWeight": { "value": "bold" }
         }

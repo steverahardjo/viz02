@@ -7,7 +7,7 @@
     "fontWeight": "bold",
     "color": "#a78bfa"
   },
-  "background": "#1a1a25",
+  "background": "#ffffff",
   "width": 750,
   "height": 450,
   "data": {
@@ -29,7 +29,7 @@
         "type": "area",
         "interpolate": "monotone",
         "line": true,
-        "stroke": "#1a1a25"
+        "stroke": "#ffffff"
       },
       "encoding": {
         "x": {
@@ -89,7 +89,7 @@
       },
       "mark": {
         "type": "rule",
-        "color": "#fb7185",
+        "color": "#e11d48",
         "strokeWidth": 3,
         "strokeDash": [4, 4]
       },
@@ -110,14 +110,14 @@
   ],
   "config": {
     "axis": {
-      "labelColor": "#9494a8",
-      "titleColor": "#9494a8",
-      "gridColor": "#2d2d3f",
-      "domainColor": "#2d2d3f"
+      "labelColor": "#636366",
+      "titleColor": "#636366",
+      "gridColor": "#e5e5ea",
+      "domainColor": "#e5e5ea"
     },
     "legend": {
-      "labelColor": "#9494a8",
-      "titleColor": "#9494a8"
+      "labelColor": "#636366",
+      "titleColor": "#636366"
     },
     "mark": {
       "invalid": null

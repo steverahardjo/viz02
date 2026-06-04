@@ -5,7 +5,7 @@
     "fontSize": 20,
     "color": "#a78bfa"
   },
-  "background": "#1a1a25",
+  "background": "#ffffff",
   "width": 620,
   "height": 360,
   "layer": [
@@ -15,7 +15,7 @@
         "format": { "type": "topojson", "feature": "countries" }
       },
       "projection": { "type": "equalEarth", "center": [105, 4] },
-      "mark": { "type": "geoshape", "stroke": "#2d2d3f", "fill": "#2a2a3a" }
+      "mark": { "type": "geoshape", "stroke": "#d1d1d6", "fill": "#e5e5ea" }
     },
     {
       "data": {
@@ -82,7 +82,7 @@
           }
         }
       ],
-      "mark": { "type": "rule", "color": "#a78bfa", "opacity": 0.6 },
+      "mark": { "type": "rule", "color": "#7c3aed", "opacity": 0.5 },
       "encoding": {
         "longitude": { "field": "origin_longitude", "type": "quantitative" },
         "latitude": { "field": "origin_latitude", "type": "quantitative" },
@@ -115,7 +115,7 @@
         { "filter": { "param": "dateSelection" } },
         { "filter": { "param": "subRegionSel", "empty": true } }
       ],
-      "mark": { "type": "circle", "color": "#fb7185", "opacity": 0.85 },
+      "mark": { "type": "circle", "color": "#e11d48", "opacity": 0.8 },
       "encoding": {
         "longitude": { "field": "origin_longitude", "type": "quantitative" },
         "latitude": { "field": "origin_latitude", "type": "quantitative" },
@@ -133,8 +133,8 @@
   ],
   "config": {
     "axis": {
-      "labelColor": "#9494a8", "titleColor": "#9494a8",
-      "gridColor": "#2d2d3f", "domainColor": "#2d2d3f"
+      "labelColor": "#636366", "titleColor": "#636366",
+      "gridColor": "#e5e5ea", "domainColor": "#e5e5ea"
     }
   }
 }

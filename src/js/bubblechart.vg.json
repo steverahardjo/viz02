@@ -4,7 +4,7 @@
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/bubbleChart_pictograph.csv"
   },
   "title": "Comparing Countries: Distance, GDP, and Arrivals",
-  "background": "#1a1a25",
+  "background": "#ffffff",
   "width": 500,
   "height": 400,
   "params": [
@@ -94,7 +94,7 @@
       "mark": {
         "type": "text",
         "fontSize": 12,
-        "color": "#e4e4ec",
+        "color": "#363640",
         "dy": -10
       },
       "encoding": {
@@ -151,14 +151,14 @@
   ],
   "config": {
     "axis": {
-      "labelColor": "#9494a8",
-      "titleColor": "#9494a8",
-      "gridColor": "#2d2d3f",
-      "domainColor": "#2d2d3f"
+      "labelColor": "#636366",
+      "titleColor": "#636366",
+      "gridColor": "#e5e5ea",
+      "domainColor": "#e5e5ea"
     },
     "legend": {
-      "labelColor": "#9494a8",
-      "titleColor": "#9494a8"
+      "labelColor": "#636366",
+      "titleColor": "#636366"
     },
     "title": {
       "color": "#a78bfa",
