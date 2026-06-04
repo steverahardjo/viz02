@@ -2,18 +2,17 @@
   "$schema": "https://vega.github.io/schema/vega/v5.json",
   "description": "Sankey: Gender → State arrival flows",
   "background": "#1a1a25",
-  "padding": { "top": 40, "bottom": 20, "left": 20, "right": 20 },
-  "autosize": { "type": "fit", "contains": "padding", "resize": true },
+  "width": 780,
+  "height": 520,
+  "padding": { "top": 40, "bottom": 20, "left": 30, "right": 30 },
 
   "signals": [
     { "name": "nodeWidth", "value": 100 },
-    { "name": "columnGap", "value": 500 },
-    { "name": "labelPadL", "value": 20 },
-    { "name": "labelPadR", "value": 20 },
+    { "name": "columnGap", "value": 400 },
+    { "name": "labelPadL", "value": 40 },
+    { "name": "labelPadR", "value": 40 },
     { "name": "leftX", "update": "labelPadL" },
     { "name": "rightX", "update": "leftX + nodeWidth + columnGap" },
-    { "name": "width", "update": "rightX + nodeWidth + labelPadR" },
-    { "name": "height", "value": 520 },
     { "name": "TopStates", "value": 7 }
   ],
 
@@ -34,15 +33,12 @@
         {
           "type": "aggregate",
           "groupby": ["soe"],
-          "ops": ["sum"],
-          "fields": ["value"],
-          "as": ["stateTotal"]
+          "ops": ["sum"], "fields": ["value"], "as": ["stateTotal"]
         },
         {
           "type": "window",
           "sort": { "field": "stateTotal", "order": "descending" },
-          "ops": ["rank"],
-          "as": ["rank"]
+          "ops": ["rank"], "as": ["rank"]
         }
       ]
     },
@@ -55,8 +51,7 @@
           "from": "state_totals",
           "key": "soe",
           "fields": ["soe"],
-          "values": ["rank"],
-          "as": ["state_rank"]
+          "values": ["rank"], "as": ["state_rank"]
         },
         {
           "type": "formula",
@@ -66,9 +61,7 @@
         {
           "type": "aggregate",
           "groupby": ["gender", "state_g"],
-          "ops": ["sum"],
-          "fields": ["value"],
-          "as": ["value"]
+          "ops": ["sum"], "fields": ["value"], "as": ["value"]
         },
         {
           "type": "formula",
@@ -122,9 +115,7 @@
         {
           "type": "aggregate",
           "groupby": ["stack", "grpId"],
-          "ops": ["sum"],
-          "fields": ["value"],
-          "as": ["total"]
+          "ops": ["sum"], "fields": ["value"], "as": ["total"]
         },
         {
           "type": "stack",
@@ -191,8 +182,7 @@
       "type": "linear",
       "domain": { "data": "groups", "field": "y1" },
       "range": [0, { "signal": "height" }],
-      "nice": false,
-      "zero": true
+      "nice": false, "zero": true
     },
     {
       "name": "genderColor",
@@ -238,7 +228,7 @@
           "strokeWidth": { "scale": "y", "field": "value" },
           "fill": { "value": null },
           "tooltip": {
-            "signal": "datum.gender + ' → ' + datum.state_g + ': ' + format(datum.value, ',.0f') + ' arrivals'"
+            "signal": "datum.gender + ' \u2192 ' + datum.state_g + ': ' + format(datum.value, ',.0f') + ' arrivals'"
           }
         }
       }
