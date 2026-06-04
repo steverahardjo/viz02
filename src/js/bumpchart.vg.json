@@ -2,13 +2,14 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Bump chart of SEA countries tourism ranking with country highlight selector",
   "title": {
-    "text": "SEA Countries Tourism Ranking (2016-2023)",
-    "fontSize": 23,
+    "text": "SEA Countries Tourism Ranking (2016–2023)",
+    "fontSize": 20,
     "anchor": "start",
     "fontWeight": "bold",
-    "color": "darkviolet",
+    "color": "#a78bfa",
     "align": "center"
   },
+  "background": "#1a1a25",
   "data": {
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/bumpchart.csv"
   },
@@ -47,7 +48,7 @@
       "field": "Country",
       "type": "nominal",
       "scale": {
-        "range": ["blue", "#f58231", "yellow", "#fabed4", "#57FF33", "#ADEFD1FF"]
+        "range": ["#22d3ee", "#a78bfa", "#fbbf24", "#fb7185", "#34d399", "#818cf8"]
       }
     },
     "strokeWidth": {
@@ -59,14 +60,15 @@
     }
   },
   "config": {
-    "background": "dark",
     "axis": {
-      "labelColor": "#ADEFD1FF",
-      "titleColor": "#ADEFD1FF"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8",
+      "gridColor": "#2d2d3f",
+      "domainColor": "#2d2d3f"
     },
     "legend": {
-      "labelColor": "#ADEFD1FF",
-      "titleColor": "#ADEFD1FF"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8"
     }
   }
 }

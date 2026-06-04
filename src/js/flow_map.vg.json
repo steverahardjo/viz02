@@ -2,10 +2,13 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
     "text": "Flow Map of Foreigners to Malaysia",
-    "fontSize": 23,
-    "color": "#DA70D6"
+    "fontSize": 20,
+    "color": "#a78bfa",
+    "subtitle": "Use month dropdown to scrub time | Sub-region dropdown to filter",
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b6b80"
   },
-  "background": "#e0f7fa",
+  "background": "#1a1a25",
   "width": 600,
   "height": 300,
   "layer": [
@@ -23,8 +26,8 @@
       },
       "mark": {
         "type": "geoshape",
-        "stroke": "white",
-        "fill": "darkslategray"
+        "stroke": "#2d2d3f",
+        "fill": "#2a2a3a"
       }
     },
     {
@@ -86,7 +89,7 @@
               "Jan 2024", "Feb 2024", "Mar 2024", "Apr 2024",
               "May 2024", "Jun 2024"
             ],
-            "name": "Select Date "
+            "name": "Month "
           }
         },
         {
@@ -120,7 +123,9 @@
       ],
       "mark": {
         "type": "rule",
-        "color": "blueviolet"
+        "color": "#a78bfa",
+        "opacity": 0.7,
+        "strokeWidth": 1
       },
       "encoding": {
         "longitude": {
@@ -183,8 +188,8 @@
       ],
       "mark": {
         "type": "circle",
-        "color": "orangered",
-        "opacity": 0.8
+        "color": "#fb7185",
+        "opacity": 0.85
       },
       "encoding": {
         "longitude": {
@@ -220,5 +225,13 @@
         ]
       }
     }
-  ]
+  ],
+  "config": {
+    "axis": {
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8",
+      "gridColor": "#2d2d3f",
+      "domainColor": "#2d2d3f"
+    }
+  }
 }

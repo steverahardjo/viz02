@@ -1,6 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": "Radial Chart of Annual Tourist Expenditure",
+  "background": "#1a1a25",
   "data": {
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/expenditure.csv"
   },
@@ -37,7 +38,7 @@
           "align": "center",
           "baseline": "middle",
           "fontSize": 16,
-          "color": "#ADEFD1FF"
+          "color": "#9494a8"
         },
         "encoding": {
           "text": {
@@ -50,7 +51,7 @@
         "mark": {
           "type": "arc",
           "innerRadius": 60,
-          "stroke": "#fff"
+          "stroke": "#1a1a25"
         },
         "params": [
           {
@@ -74,9 +75,9 @@
             "type": "nominal",
             "scale": {
               "range": [
-                "#d62728", "white",
-                "#9467bd", "blue",
-                "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"
+                "#a78bfa", "#22d3ee",
+                "#fbbf24", "#fb7185",
+                "#34d399", "#818cf8", "#f472b6", "#e4e4ec", "#94a3b8"
               ]
             },
             "legend": {
@@ -107,23 +108,24 @@
     ]
   },
   "config": {
-    "background": "dark",
     "facet": {
       "spacing": 2
     },
     "axis": {
       "labelFontSize": 12,
       "titleFontSize": 14,
-      "labelColor": "#ADEFD1FF",
-      "titleColor": "#ADEFD1FF"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8",
+      "gridColor": "#2d2d3f",
+      "domainColor": "#2d2d3f"
     },
     "legend": {
-      "labelColor": "#ADEFD1FF",
-      "titleColor": "#ADEFD1FF"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8"
     },
     "title": {
-      "color": "#DA70D6",
-      "fontSize": 23,
+      "color": "#a78bfa",
+      "fontSize": 20,
       "align": "center"
     }
   }

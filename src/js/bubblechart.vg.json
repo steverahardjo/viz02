@@ -3,7 +3,8 @@
   "data": {
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/bubbleChart_pictograph.csv"
   },
-  "title": "Comparing Countries based on Distance, GDP, and Arrivals",
+  "title": "Comparing Countries: Distance, GDP, and Arrivals",
+  "background": "#1a1a25",
   "width": 500,
   "height": 400,
   "params": [
@@ -48,13 +49,13 @@
           "field": "Distance_km",
           "type": "quantitative",
           "axis": {
-            "title": "Distance in KM"
+            "title": "Distance (km)"
           }
         },
         "y": {
           "field": "gdp_capita",
           "type": "quantitative",
-          "title": "GDP per Capita",
+          "title": "GDP per Capita (USD)",
           "scale": {
             "type": "linear"
           },
@@ -76,7 +77,7 @@
           "type": "quantitative",
           "scale": {
             "domain": [0, 1000, 5000, 10000, 20000],
-            "range": ["blue", "darkblue", "black", "darkred", "red"]
+            "range": ["#34d399", "#22d3ee", "#a78bfa", "#fb7185", "#fbbf24"]
           },
           "title": "Distance",
           "legend": null
@@ -93,7 +94,7 @@
       "mark": {
         "type": "text",
         "fontSize": 12,
-        "color": "black",
+        "color": "#e4e4ec",
         "dy": -10
       },
       "encoding": {
@@ -119,23 +120,21 @@
     {
       "mark": {
         "type": "rule",
-        "color": "orange",
-        "strokeWidth": 2
+        "color": "#fbbf24",
+        "strokeWidth": 2,
+        "strokeDash": [6, 3]
       },
       "encoding": {
         "y": {
           "datum": 11993,
-          "type": "quantitative",
-          "axis": {
-            "title": "Malaysia GDP per Capita"
-          }
+          "type": "quantitative"
         }
       }
     },
     {
       "mark": {
         "type": "text",
-        "color": "orange",
+        "color": "#fbbf24",
         "fontSize": 12,
         "dy": -10
       },
@@ -145,24 +144,25 @@
           "type": "quantitative"
         },
         "text": {
-          "value": "Malaysia's GDP per Capita"
+          "value": "Malaysia GDP/Capita"
         }
       }
     }
   ],
   "config": {
-    "background": "white",
     "axis": {
-      "labelColor": "black",
-      "titleColor": "black"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8",
+      "gridColor": "#2d2d3f",
+      "domainColor": "#2d2d3f"
     },
     "legend": {
-      "labelColor": "black",
-      "titleColor": "black"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8"
     },
     "title": {
-      "color": "darkviolet",
-      "fontSize": 23,
+      "color": "#a78bfa",
+      "fontSize": 20,
       "fontWeight": "bold"
     }
   }

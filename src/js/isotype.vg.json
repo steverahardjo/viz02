@@ -1,12 +1,13 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Isotype Chart representing Adjust Price per Country",
+  "description": "Isotype Chart representing Big Mac Adjusted Price per Country",
   "title": {
-    "text": "Big Mac Index between Top 8 Countries on Arrivals",
-    "color": "yellow",
+    "text": "Big Mac Index — Top 8 Arrival Countries",
+    "color": "#fbbf24",
     "fontWeight": "bold",
-    "fontSize": 23
+    "fontSize": 18
   },
+  "background": "#1a1a25",
   "data": {
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/new_isotype.csv"
   },
@@ -20,13 +21,9 @@
       "type": "ordinal",
       "axis": {
         "labelAngle": 0,
-        "title": "Adjusted price of Big Mac",
-        "labelFont": "sans-serif",
-        "labelFontWeight": "bold",
-        "titleFont": "sans-serif",
-        "titleFontWeight": "bold",
-        "titleFontSize": 16,
-        "labelFontSize": 16
+        "title": "Adjusted price of Big Mac (USD)",
+        "labelFontSize": 14,
+        "titleFontSize": 14
       }
     },
     "y": {
@@ -34,9 +31,7 @@
       "type": "ordinal",
       "axis": {
         "labelAngle": 0,
-        "labelFontSize": 14,
-        "labelFont": "sans-serif",
-        "labelFontWeight": "bold"
+        "labelFontSize": 14
       }
     },
     "shape": {
@@ -46,20 +41,21 @@
       "value": 4
     },
     "color": {
-      "value": "yellow"
+      "value": "#fbbf24"
     }
   },
   "width": 200,
   "height": 450,
   "config": {
-    "background": "#c34138",
     "axis": {
-      "labelColor": "#edefee",
-      "titleColor": "#edefee"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8",
+      "gridColor": "#2d2d3f",
+      "domainColor": "#2d2d3f"
     },
     "legend": {
-      "labelColor": "#edefee",
-      "titleColor": "#edefee"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8"
     }
   }
 }

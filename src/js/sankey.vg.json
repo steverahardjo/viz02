@@ -5,10 +5,11 @@
   },
   "height": 100,
   "width": 1200,
+  "background": "#1a1a25",
   "title": {
-    "text": "Heat Map of Overall Gender and Destination Distribution",
-    "color": "darkviolet",
-    "fontSize": 23
+    "text": "Heat Map of Gender and Destination Distribution",
+    "color": "#a78bfa",
+    "fontSize": 20
   },
   "params": [
     {
@@ -33,14 +34,17 @@
     },
     "axis": {
       "domain": false,
-      "labelColor": "#FFFFFF",
-      "titleColor": "#FFFFFF"
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8"
     },
-    "background": "dark"
+    "legend": {
+      "labelColor": "#9494a8",
+      "titleColor": "#9494a8"
+    }
   },
   "mark": {
     "type": "rect",
-    "stroke": "darkred",
+    "stroke": "#2d2d3f",
     "strokeWidth": 1,
     "cornerRadius": 5
   },
@@ -62,13 +66,11 @@
       "field": "value",
       "type": "quantitative",
       "legend": {
-        "title": "Arrivals Count",
-        "labelColor": "#FFFFFF",
-        "titleColor": "#FFFFFF"
+        "title": "Arrivals Count"
       },
       "scale": {
         "domain": [41, 10000, 300000, 8400000, 11200000, 14000000],
-        "range": ["#f3e0ff", "#e0bbff", "#c197d7", "#844f87", "#4a148c"]
+        "range": ["#2a1a3a", "#5b2d6e", "#8b5cf6", "#a78bfa", "#c4b5fd"]
       }
     },
     "tooltip": [
