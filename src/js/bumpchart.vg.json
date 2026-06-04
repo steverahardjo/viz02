@@ -1,19 +1,30 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Bump chart",
+  "description": "Bump chart of SEA countries tourism ranking with country highlight selector",
   "title": {
-    "text": "SEA Countries Tourism Ranking (2019-2023)",
+    "text": "SEA Countries Tourism Ranking (2016-2023)",
     "fontSize": 23,
     "anchor": "start",
     "fontWeight": "bold",
-    "color":"darkviolet",
-    "align":"center"
+    "color": "darkviolet",
+    "align": "center"
   },
   "data": {
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/bumpchart.csv"
   },
-  "width":500,
-  "height":200,
+  "params": [
+    {
+      "name": "highlightCountry",
+      "value": "Malaysia",
+      "bind": {
+        "input": "select",
+        "options": ["Malaysia", "Thailand", "Indonesia", "Singapore", "Philippines", "Viet Nam"],
+        "name": "Highlight "
+      }
+    }
+  ],
+  "width": 500,
+  "height": 200,
   "mark": {
     "type": "line",
     "orient": "vertical",
@@ -41,7 +52,7 @@
     },
     "strokeWidth": {
       "condition": {
-        "test": "datum.Country === 'Malaysia'",
+        "test": "datum.Country === highlightCountry",
         "value": 6
       },
       "value": 2

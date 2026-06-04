@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Steve's Arrival Visualization</title>
+    <title>Foreign Arrivals to Malaysia (2020-2024)</title>
     <style>
       h1 {
         color: #9854cb;}
@@ -32,20 +32,23 @@
             padding: 20px;
             margin: 50px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            align-items: center;
+            display: flex;
+            justify-content: center;
         }
 
         .container {
             display: flex;
             flex-direction: column;
             align-items: center;
+            width: 100%;
         }
 
         .row {
             display: flex;
-            justify-content: space-between;
             margin-bottom: 20px;
             justify-content: center;
+            width: 100%;
+            gap: 10px;
         }
 
         .vis-container {
@@ -55,29 +58,41 @@
             max-width: 100%;
             padding: 10px;
             flex: 1;
-            margin: 0 10px; 
+            min-width: 0;
         }
 
         .text-container {
-            font-style:"sans-serif";
+            font-family: sans-serif;
             background: #666;
-            padding: 10px;
+            padding: 15px;
             border-radius: 5px;
-            font-size: 18px; 
+            font-size: 17px;
             color: #fff;
-            margin-left: 10px;
             flex: 1;
-            align-content: justify;
+            text-align: justify;
+            line-height: 1.5;
         }
+
         .citation-container {
             background-color: #555;
             border-radius: 5px;
-            padding: 0px;
+            padding: 15px;
             margin: 50px;
             text-align: center;
             font-size: 14px;
-            color: #333;
-            width: 95%;
+            color: #ddd;
+            width: auto;
+        }
+
+        .citation-container a {
+            color: #b39ddb;
+        }
+
+        .column-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 0;
         }
     </style>
 </head>
@@ -87,25 +102,25 @@
 
     <div class="main-container">
         <div class="container">
-            <!-- First Row: Map and Text -->
+            <!-- First Row: Flow Map and Text -->
             <div class="row">
                 <div id="map" class="vis-container"></div>
                 <div class="text-container">
-                  According to records from Malaysia's Foreign Affairs, foreign nationals have entered 
+                  According to records from Malaysia's Department of Statistics, foreign nationals have entered
                   Malaysia using various modes of transportation from <strong>January 2020 to June 2024</strong>, accumulating
-                   to <strong>2 million records</strong>, with <strong>Singapore citizens dominating the entries</strong>, 
-                   as you can see from the flow map and the heat map (Johor). 
+                  over <strong>2 million records</strong>, with <strong>Singapore citizens dominating the entries</strong>,
+                  as you can see from the flow map and the heat map (Johor). Use the dropdown to explore arrivals by month.
 
-                  By looking at the overall timeline, we can see there are ticks in the overall flow of arrivals
-                  caused by the worldwide immigration restrictions due to <span style="background-color: blueviolet; padding: 2px;">COVID-19</span>,
-                   and a gradual 
+                  By looking at the overall timeline, we can see dips in the overall flow of arrivals
+                  caused by worldwide immigration restrictions due to <span style="background-color: blueviolet; padding: 2px;">COVID-19</span>,
+                  and a gradual
                   <strong>uptick from Eastern Europe</strong> caused by the <span style="background-color: blueviolet; padding: 2px;">Russo-Ukrainian War</span>. These numbers can be
-                  correlated to the <span style="background-color: blueviolet; padding: 2px;"><strong>0.3 % of GDP</strong></span>.
-                    <br>
-                    These foreign arrivals are not just created by tourism demand alone but also by the continuous trend of Malaysians relying on foreign workers, 
-                    mainly in the <span style="background-color: blueviolet; padding: 2px;">3D sector (Dirty, Dangerous, and Demeaning)</span> with <strong>3.3 million</strong> right now 
-                    officially documented in Malaysia, with many more entries illegally, which is around <span style="font-size: 1.5em;">15%</span> compared to the Malaysian population 
-                    where most of them are from <span style="background-color: blueviolet; padding: 2px;">Indonesia, Bangladesh, and Myanmar</span>
+                  correlated to the <span style="background-color: blueviolet; padding: 2px;"><strong>0.3% of GDP</strong></span> contributed by the tourism sector.
+                    <br><br>
+                    These foreign arrivals are driven not just by tourism demand alone but also by the continuous trend of Malaysians relying on foreign workers,
+                    mainly in the <span style="background-color: blueviolet; padding: 2px;">3D sector (Dirty, Dangerous, and Demeaning)</span>, with <strong>3.3 million</strong> currently
+                    officially documented in Malaysia, and many more entries illegal &mdash; around <span style="font-size: 1.5em;">15%</span> of the Malaysian population,
+                    most of whom are from <span style="background-color: blueviolet; padding: 2px;">Indonesia, Bangladesh, and Myanmar</span>.
                     This shows how dependent the Malaysian economy is on foreign influx.
                 </div>
             </div>
@@ -115,52 +130,50 @@
                 <div id="stream" class="vis-container"></div>
             </div>
 
-            <!-- Third Row: Sankey Diagram -->
+            <!-- Third Row: Heat Map (Gender & Destination) -->
             <div class="row">
                 <div id="sankey" class="vis-container"></div>
             </div>
 
-            <!-- Fourth Row: Bubble Chart -->
+            <!-- Fourth Row: Bubble Chart and Text -->
             <div class="row">
                 <div id="bubble" class="vis-container"></div>
-                <div class = "text-container">
+                <div class="text-container">
                   <p>
-                    Citizens from various countries visit Malaysia for several reasons, reflecting key factors that influence 
-                    their travel decisions. Geographical proximity plays a significant role, particularly with ,
-                    <span style="background-color: blueviolet; padding: 2px;">Singapore</span>,where 
-                    strong collaboration leads to daily intercommutes, especially in hotspots like <strong>Johor bahru</strong>. Similar patterns 
+                    Citizens from various countries visit Malaysia for several reasons, reflecting key factors that influence
+                    their travel decisions. Geographical proximity plays a significant role, particularly with
+                    <span style="background-color: blueviolet; padding: 2px;">Singapore</span>, where
+                    strong economic collaboration leads to daily cross-border commutes, especially in hotspots like <strong>Johor Bahru</strong>. Similar patterns
                     can be seen with <span style="background-color: blueviolet; padding: 2px;">Thailand</span>. Cultural connections are also crucial, with Malaysia's rich heritage attracting tourists
-                     from<span style="background-color: blueviolet; padding: 2px;">China and India</span>. Additionally, Malaysia is an appealing destination due to its unique climate and vibrant 
-                     culture, coupled with lower living costs. <strong>The Big Mac Index and GDP per Capita</strong> highlights this advantage, showing that Malaysia 
-                     offers more affordable living compared to countries <span style="background-color: blueviolet; padding: 2px;">Japan, South Korea, and Australia.</span>
-                     <p>USA are an outlier in term of tourist arrival , this is because usually a large distance will equate with higher traveling cost which hinder
-                      tourist to come, but this is not the case for United States visitors.</p>
-
-                      This increase in Malaysia's popularity as a holiday destination are reflected both in the high spending number especially in <thead>
-                        <span style="background-color: blueviolet; padding: 2px;">shopping and accomodation section</span> in the trellis donut chart. Overall, this trend also brought Malaysia to be in <span style="font-size: 1.5em;">1st</span> place
-                        in term of foreigner arrival compare to other SEA countries, beating long standing first place, Thailand.
-                      </thead>
-                </p>
-              
-              </div>
+                    from <span style="background-color: blueviolet; padding: 2px;">China and India</span>. Additionally, Malaysia is an appealing destination due to its unique climate and vibrant
+                    culture, coupled with lower living costs. <strong>The Big Mac Index and GDP per Capita</strong> highlight this advantage, showing that Malaysia
+                    offers more affordable living compared to countries like <span style="background-color: blueviolet; padding: 2px;">Japan, South Korea, and Australia.</span>
+                  </p>
+                  <p>
+                    The USA is an outlier in terms of tourist arrivals: this is because a large distance usually equates to higher travel costs, which hinders
+                    tourists from coming, but this is not the case for visitors from the United States.
+                  </p>
+                  <p>
+                    This increase in Malaysia's popularity as a holiday destination is reflected in the high spending figures, especially in the
+                    <span style="background-color: blueviolet; padding: 2px;">shopping and accommodation</span> sections in the trellis donut chart. Overall, this trend has also brought Malaysia to
+                    <span style="font-size: 1.5em;">1st</span> place
+                    in terms of foreign arrivals compared to other Southeast Asian countries, beating the long-standing first-place holder, Thailand.
+                  </p>
+                </div>
             </div>
 
+            <!-- Fifth Row: Trellis Donut, Bump Chart, and Isotype -->
             <div class="row">
-                <div class="column-right" style="flex: 2;">
-                    <div class="row">
-                        <div id="trellis" class="vis-container"></div>
-                    </div>
-                    <div class="row">
-                        <div id="bump" class="vis-container"></div>
-                    </div>
+                <div class="column-group" style="flex: 2; min-width: 0;">
+                    <div id="trellis" class="vis-container"></div>
+                    <div id="bump" class="vis-container"></div>
                 </div>
-                <div class="column-left" style="flex: 1;">
+                <div style="flex: 1; min-width: 0;">
                     <div id="isotype" class="vis-container"></div>
                 </div>
             </div>
         </div>
     </div>
-
 
     <div class="citation-container">
         <p>

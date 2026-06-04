@@ -4,6 +4,22 @@
   "data": {
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/expenditure.csv"
   },
+  "params": [
+    {
+      "name": "yearSelection",
+      "value": "All",
+      "bind": {
+        "input": "select",
+        "options": ["All", "2019", "2022", "2023"],
+        "name": "Year "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "(yearSelection === 'All' || datum.Year == yearSelection)"
+    }
+  ],
   "facet": {
     "column": {
       "field": "Year",
@@ -56,14 +72,13 @@
           "color": {
             "field": "Component",
             "type": "nominal",
-          "scale": {
-          "range": [
-              "#d62728", "white",
-              "#9467bd", "blue",
-              "#8c564b",  "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"
-          ]
-
-          },
+            "scale": {
+              "range": [
+                "#d62728", "white",
+                "#9467bd", "blue",
+                "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"
+              ]
+            },
             "legend": {
               "title": "Component"
             }
@@ -78,7 +93,7 @@
               "field": "Percentage",
               "type": "quantitative",
               "title": "Percentage (%)",
-              "format":",.0f"
+              "format": ",.0f"
             },
             {
               "field": "RM",
@@ -109,7 +124,7 @@
     "title": {
       "color": "#DA70D6",
       "fontSize": 23,
-      "align":"center"
+      "align": "center"
     }
   }
 }

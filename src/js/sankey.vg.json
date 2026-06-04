@@ -6,10 +6,26 @@
   "height": 100,
   "width": 1200,
   "title": {
-    "text": "Heat map of Overall Gender and Destination Distribution",
+    "text": "Heat Map of Overall Gender and Destination Distribution",
     "color": "darkviolet",
-    "fontSize": 23        
+    "fontSize": 23
   },
+  "params": [
+    {
+      "name": "genderSelection",
+      "value": "All",
+      "bind": {
+        "input": "select",
+        "options": ["All", "male", "female"],
+        "name": "Gender "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "(genderSelection === 'All' || datum.gender === genderSelection)"
+    }
+  ],
   "config": {
     "view": {
       "strokeWidth": 0,
@@ -17,18 +33,17 @@
     },
     "axis": {
       "domain": false,
-      "labelColor": "#FFFFFF",         
-      "titleColor": "#FFFFFF"          
+      "labelColor": "#FFFFFF",
+      "titleColor": "#FFFFFF"
     },
-    "background": "dark"            
+    "background": "dark"
   },
   "mark": {
     "type": "rect",
     "stroke": "darkred",
     "strokeWidth": 1,
-    "cornerRadius":5
+    "cornerRadius": 5
   },
-  
   "encoding": {
     "x": {
       "field": "soe",
@@ -53,18 +68,16 @@
       },
       "scale": {
         "domain": [41, 10000, 300000, 8400000, 11200000, 14000000],
-        "range": ["#f3e0ff", "#e0bbff", "#c197d7", "#844f87", "#4a148c"]      }
+        "range": ["#f3e0ff", "#e0bbff", "#c197d7", "#844f87", "#4a148c"]
+      }
     },
     "tooltip": [
-        {
-          "field": "value",
-          "type": "nominal",
-          "title": "Arrivals",
-          "format":",.0f"
-        }
-      ]
-    }
+      {
+        "field": "value",
+        "type": "quantitative",
+        "title": "Arrivals",
+        "format": ",.0f"
+      }
+    ]
+  }
 }
-
-
-  

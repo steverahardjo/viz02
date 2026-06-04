@@ -6,6 +6,38 @@
   "title": "Comparing Countries based on Distance, GDP, and Arrivals",
   "width": 500,
   "height": 400,
+  "params": [
+    {
+      "name": "distanceRange",
+      "value": [0, 20000],
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 20000,
+        "step": 100,
+        "name": "Distance (km) "
+      }
+    },
+    {
+      "name": "gdpRange",
+      "value": [0, 110000],
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 110000,
+        "step": 1000,
+        "name": "GDP per Capita "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.Distance_km >= distanceRange[0] && datum.Distance_km <= distanceRange[1]"
+    },
+    {
+      "filter": "datum.gdp_capita >= gdpRange[0] && datum.gdp_capita <= gdpRange[1]"
+    }
+  ],
   "layer": [
     {
       "mark": {
@@ -53,7 +85,7 @@
           { "field": "name", "type": "nominal", "title": "Country" },
           { "field": "arrivals", "type": "quantitative", "title": "Number of Arrivals", "format": ",.0f" },
           { "field": "Distance_km", "type": "quantitative", "title": "Distance to Malaysia (km)", "format": ",.0f" },
-          { "field": "gdp_capita", "type": "quantitative", "title": "GDP per capita (dollar)", "format": ",.0f" }
+          { "field": "gdp_capita", "type": "quantitative", "title": "GDP per Capita (USD)", "format": ",.0f" }
         ]
       }
     },
@@ -113,7 +145,7 @@
           "type": "quantitative"
         },
         "text": {
-          "value": "Malaysia's GDP per capita"
+          "value": "Malaysia's GDP per Capita"
         }
       }
     }
@@ -131,7 +163,7 @@
     "title": {
       "color": "darkviolet",
       "fontSize": 23,
-      "fontWeight":"bold"
+      "fontWeight": "bold"
     }
   }
 }
