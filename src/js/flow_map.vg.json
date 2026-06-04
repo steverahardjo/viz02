@@ -14,7 +14,7 @@
         "url": "https://cdn.jsdelivr.net/npm/vega-datasets@v1.29.0/data/world-110m.json",
         "format": { "type": "topojson", "feature": "countries" }
       },
-      "projection": { "type": "equalEarth", "center": [400, 300] },
+      "projection": { "type": "equalEarth", "center": [105, 4] },
       "mark": { "type": "geoshape", "stroke": "#2d2d3f", "fill": "#2a2a3a" }
     },
     {

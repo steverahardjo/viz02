@@ -60,7 +60,6 @@
             font-size: clamp(24px, 4vw, 40px);
             font-weight: 700;
             letter-spacing: -0.02em;
-            color: var(--text-primary);
             margin-bottom: 12px;
         }
 
@@ -81,21 +80,16 @@
             position: relative;
             top: -1px;
         }
-        .accent-dot.purple {
-            background: var(--accent-purple);
-        }
-        .accent-dot.cyan {
-            background: var(--accent-cyan);
-        }
-        .accent-dot.gold {
-            background: var(--accent-gold);
-        }
+        .accent-dot.purple { background: var(--accent-purple); }
+        .accent-dot.cyan { background: var(--accent-cyan); }
+        .accent-dot.gold { background: var(--accent-gold); }
 
         .main-grid {
             max-width: 1300px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: var(--gap);
         }
 
@@ -106,13 +100,16 @@
             padding: 24px;
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: 20px;
+            width: 100%;
         }
 
         .section.split {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 20px;
+            align-items: start;
         }
 
         .chart-box {
@@ -130,6 +127,7 @@
         .chart-stack {
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: var(--gap);
             min-width: 0;
         }
@@ -145,6 +143,8 @@
             flex-direction: column;
             gap: 12px;
             min-width: 0;
+            width: 100%;
+            text-align: center;
         }
 
         .text-card h3 {
@@ -153,11 +153,22 @@
             color: var(--text-primary);
             letter-spacing: -0.01em;
             margin: 0;
+            text-align: center;
         }
 
         .text-card p {
             margin: 0;
             line-height: 1.65;
+            text-align: center;
+        }
+
+        .text-card .note {
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            margin-top: 4px;
+            text-align: center;
         }
 
         .text-card .highlight {
@@ -177,14 +188,6 @@
             letter-spacing: -0.01em;
         }
 
-        .text-card .note {
-            font-size: 12px;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
-            padding-top: 12px;
-            margin-top: 4px;
-        }
-
         .footer-citations {
             max-width: 1300px;
             margin: var(--gap) auto 0;
@@ -202,23 +205,12 @@
             color: var(--accent-purple);
             text-decoration: none;
         }
-
-        .footer-citations a:hover {
-            text-decoration: underline;
-        }
+        .footer-citations a:hover { text-decoration: underline; }
 
         @media (max-width: 900px) {
-            .section.split {
-                grid-template-columns: 1fr;
-            }
-
-            body {
-                padding: 20px 12px;
-            }
-
-            .section {
-                padding: 16px;
-            }
+            .section.split { grid-template-columns: 1fr; }
+            body { padding: 20px 12px; }
+            .section { padding: 16px; }
         }
     </style>
 </head>
@@ -244,8 +236,8 @@
                 <p>
                     Foreign nationals enter Malaysia through various ports across
                     <span class="highlight">14 states</span>. Use the month dropdown
-                    to scrub through time and the sub-region filter to isolate
-                    specific parts of the world.
+                    to scrub through time, and pick a sub-region below to
+                    <strong>zoom the map</strong> onto that part of the world.
                 </p>
                 <p>
                     <span class="highlight">Singapore</span> dominates entries — the
@@ -255,8 +247,8 @@
                     through <strong>Johor</strong>.
                 </p>
                 <div class="note">
-                    Source: arrivals_soe, grouped by country, state, and month &middot;
-                    Bubble size = total arrivals &middot; Purple rules = origin→Malaysia paths
+                    Source: arrivals_soe &middot; Bubble = total arrivals &middot;
+                    Purple rules = origin→Malaysia
                 </div>
             </div>
         </section>
@@ -279,9 +271,9 @@
                     arrivals to near-zero. Recovery began when Malaysia reopened
                     borders in <strong>April 2022</strong>. A subtle
                     <span class="highlight">Eastern European uptick</span> follows
-                    the Russo-Ukrainian War outbreak (Feb 2022). The tourism sector
-                    contributes roughly <span class="stat">0.3% of GDP</span> — these
-                    curves mirror economic impact directly.
+                    the Russo-Ukrainian War outbreak (Feb 2022). Tourism contributes
+                    roughly <span class="stat">0.3% of GDP</span> — these curves
+                    mirror economic impact directly.
                 </p>
             </div>
         </section>
@@ -303,18 +295,14 @@
                     <strong>Male arrivals outnumber female in every state</strong>,
                     but the gap varies. <strong>Johor</strong> and
                     <strong>Selangor</strong> absorb the largest share of both
-                    genders, serving as the country's primary entry corridors
-                    (land border and airports respectively). States like
-                    <strong>Sabah</strong> and <strong>Sarawak</strong> on Borneo
-                    show a narrower male-to-female ratio, hinting at different
-                    arrival profiles — possibly more tourism-driven than
-                    labour-driven.
+                    genders. States like <strong>Sabah</strong> and
+                    <strong>Sarawak</strong> on Borneo show a narrower ratio,
+                    hinting at more tourism-driven than labour-driven profiles.
                 </p>
                 <p>
                     This male skew is inseparable from Malaysia's
-                    <span class="highlight">3D sector</span> (Dirty, Dangerous,
-                    Demeaning) labour demand. Officially,
-                    <span class="stat">3.3 million</span> foreign workers are
+                    <span class="highlight">3D sector</span> labour demand.
+                    Officially <span class="stat">3.3M</span> foreign workers are
                     documented, with undocumented entrants adding roughly
                     <span class="stat">15%</span> more — predominantly from
                     <span class="highlight">Indonesia, Bangladesh, and Myanmar</span>.
@@ -336,20 +324,16 @@
                 </p>
                 <p>
                     <span class="highlight">Singapore</span> sits at the extreme
-                    near-left: minimal distance, massive arrival volume. Nearby
-                    <span class="highlight">Thailand</span> follows a similar
-                    pattern. At the other end,
-                    <span class="highlight">the USA</span> defies the distance
+                    near-left: minimal distance, massive arrival volume. At the other
+                    end, <span class="highlight">the USA</span> defies the distance
                     penalty — its high GDP per capita offsets the 15,000+ km trip.
                 </p>
                 <p>
                     The dashed gold line marks Malaysia's own GDP per capita
-                    (<strong>$11,993 USD</strong>). Countries above this line are
-                    wealthier than Malaysia; those below are less affluent. Notice
-                    how <span class="highlight">China and India</span> — despite
-                    being below the line — still send large volumes, driven by
-                    cultural proximity and the appeal of lower travel costs relative
-                    to other destinations.
+                    (<strong>$11,993 USD</strong>). Notice how
+                    <span class="highlight">China and India</span> — despite being
+                    below the line — still send large volumes, driven by cultural
+                    proximity and affordable travel costs.
                 </p>
             </div>
         </section>
@@ -367,22 +351,19 @@
                     <p>
                         Tourist wallets open widest for
                         <span class="highlight">shopping and accommodation</span>
-                        — together accounting for over half of all expenditure across
-                        every recorded year. Use the year dropdown to compare
-                        pre-COVID (2019) versus the recovery years (2022–2023).
+                        — over half of all expenditure. Use the year dropdown to
+                        compare pre-COVID (2019) versus recovery (2022–2023).
                     </p>
                     <p>
-                        Malaysia's tourism resurgence is clearest in the bump chart:
-                        after years trailing Thailand, Malaysia claimed
-                        <span class="stat">1st place</span> in Southeast Asian
-                        arrivals from 2020 onward. Use the highlight dropdown to
+                        Malaysia claimed <span class="stat">1st place</span> in
+                        Southeast Asian arrivals from 2020 onward, surpassing
+                        long-time leader Thailand. Use the highlight dropdown to
                         track any country's trajectory.
                     </p>
                     <p>
-                        The Big Mac Index (right) reinforces the affordability story:
-                        at <strong>$3.42 adjusted</strong>, Malaysia is cheaper than
-                        every top source country except Indonesia and the
-                        Philippines.
+                        The Big Mac Index (right) reinforces affordability: at
+                        <strong>$3.42 adjusted</strong>, Malaysia is cheaper than
+                        every top source country except Indonesia and the Philippines.
                     </p>
                 </div>
             </div>
@@ -412,13 +393,53 @@
         var bump = "src/js/bumpchart.vg.json";
         var sankey = "src/js/sankey.vg.json";
 
-        vegaEmbed('#map', map, { "actions": false });
         vegaEmbed('#stream', streamgraph, { "actions": false });
         vegaEmbed('#bubble', bubble, { "actions": false });
         vegaEmbed('#bump', bump, { "actions": false });
         vegaEmbed('#trellis', trellis, { "actions": false });
         vegaEmbed('#isotype', isotype, { "actions": false });
         vegaEmbed('#sankey', sankey, { "actions": false });
+
+        // Flow map with sub-region zoom
+        var regionZoom = {
+            "South-eastern Asia":        { center: [105,  5],  scale: 300 },
+            "Eastern Asia":              { center: [115, 35],  scale: 250 },
+            "Southern Asia":             { center: [78,  22],  scale: 280 },
+            "Western Asia":              { center: [45,  28],  scale: 350 },
+            "Central Asia":              { center: [65,  43],  scale: 350 },
+            "Northern Europe":           { center: [10,  60],  scale: 350 },
+            "Western Europe":            { center: [5,   48],  scale: 400 },
+            "Southern Europe":           { center: [12,  42],  scale: 400 },
+            "Eastern Europe":            { center: [30,  52],  scale: 300 },
+            "Northern Africa":           { center: [5,   28],  scale: 350 },
+            "Sub-Saharan Africa":        { center: [25,  -5],  scale: 220 },
+            "Northern America":          { center: [-100, 48], scale: 220 },
+            "Latin America and the Caribbean": { center: [-65, -15], scale: 250 },
+            "Australia and New Zealand": { center: [135, -25], scale: 350 },
+            "Melanesia":                 { center: [165, -12], scale: 400 },
+            "Micronesia":                { center: [160,  5],  scale: 400 },
+            "Polynesia":                 { center: [-150, -15], scale: 350 }
+        };
+        var defaultCenter = [105, 4];
+        var defaultScale  = 100;
+
+        vegaEmbed('#map', map, { "actions": false }).then(function(res) {
+            var view = res.view;
+            view.addSignalListener('subRegionSel', function(name, value) {
+                var region = value && value['sub-region'];
+                var zoom   = region ? regionZoom[region] : null;
+                var proj   = zoom || { center: defaultCenter, scale: defaultScale };
+                try {
+                    var p = view.projection('projection');
+                    if (p) {
+                        p.center(proj.center).scale(proj.scale);
+                        view.runAsync();
+                    }
+                } catch(e) {
+                    // projection not found — ignore
+                }
+            });
+        });
     </script>
 </body>
 
