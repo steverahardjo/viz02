@@ -313,23 +313,33 @@
             </div>
         </section>
 
-        <!-- ── SECTION 3: Heatmap ── -->
+        <!-- ── SECTION 3: Sankey Diagram ── -->
         <section class="section full-width">
-            <div id="sankey" class="chart-box"></div>
+            <div class="chart-box" style="padding: 0;">
+                <div id="sankey" style="width: 100%;"></div>
+            </div>
             <div class="text-card" style="max-width: 100%;">
-                <h3>Gender distribution by entry point</h3>
+                <h3>How do arrivals flow from origin to destination?</h3>
                 <p>
-                    Across all states, <strong>male arrivals consistently outnumber
-                        female arrivals</strong>. This reflects not only tourism but
-                    also Malaysia's reliance on foreign labour &mdash; especially in
-                    the <span class="highlight">3D sector</span> (Dirty, Dangerous,
-                    Demeaning), where roughly
+                    This <strong>sankey diagram</strong> traces arrivals from their
+                    <span class="highlight">sub-region of origin</span> (left) to
+                    their <span class="highlight">state of arrival</span> (right).
+                    The width of each flow band represents the volume of arrivals.
+                    <span class="highlight">South-eastern Asia</span> dominates,
+                    feeding primarily into <strong>Johor</strong> and
+                    <strong>Selangor</strong> — driven by Singapore's land border
+                    and KL's international airports.
+                </p>
+                <p>
+                    Beyond tourism, these patterns reflect Malaysia's structural
+                    reliance on foreign labour. Around
                     <span class="stat">3.3 million</span> foreign workers are
-                    officially documented. An estimated additional
-                    <span class="stat">15%</span> of the Malaysian population are
-                    undocumented entrants, predominantly from
+                    officially documented in the
+                    <span class="highlight">3D sector</span> (Dirty, Dangerous,
+                    Demeaning), with many more undocumented — roughly
+                    <span class="stat">15%</span> of the Malaysian population —
+                    predominantly from
                     <span class="highlight">Indonesia, Bangladesh, and Myanmar</span>.
-                    Use the gender toggle above the chart to compare.
                 </p>
             </div>
         </section>

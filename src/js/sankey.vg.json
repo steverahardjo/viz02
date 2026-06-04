@@ -1,85 +1,330 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "data": {
-    "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/sankey.csv"
-  },
-  "height": 100,
-  "width": 1200,
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Sankey: Sub-region → State arrival flows",
   "background": "#1a1a25",
-  "title": {
-    "text": "Heat Map of Gender and Destination Distribution",
-    "color": "#a78bfa",
-    "fontSize": 20
-  },
-  "params": [
+  "padding": { "top": 40, "bottom": 20, "left": 60, "right": 60 },
+  "autosize": { "type": "fit", "contains": "padding", "resize": true },
+
+  "signals": [
+    { "name": "nodeWidth", "value": 100 },
+    { "name": "columnGap", "value": 500 },
+    { "name": "labelPadL", "value": 50 },
+    { "name": "labelPadR", "value": 50 },
+    { "name": "leftX", "update": "labelPadL" },
+    { "name": "rightX", "update": "leftX + nodeWidth + columnGap" },
+    { "name": "width", "update": "rightX + nodeWidth + labelPadR" },
+    { "name": "height", "value": 520 },
+    { "name": "TopStates", "value": 5 }
+  ],
+
+  "data": [
     {
-      "name": "genderSelection",
-      "value": "All",
-      "bind": {
-        "input": "select",
-        "options": ["All", "male", "female"],
-        "name": "Gender "
-      }
+      "name": "raw",
+      "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/grouped_arrivals.csv",
+      "format": { "type": "csv" },
+      "transform": [
+        { "type": "formula", "expr": "toNumber(datum.arrivals)", "as": "value" },
+        { "type": "filter", "expr": "isValid(datum['sub-region']) && isValid(datum.soe) && datum.value > 0" }
+      ]
+    },
+    {
+      "name": "aggregated",
+      "source": "raw",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": ["sub-region", "soe"],
+          "ops": ["sum"],
+          "fields": ["value"],
+          "as": ["total"]
+        }
+      ]
+    },
+    {
+      "name": "state_totals",
+      "source": "aggregated",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": ["soe"],
+          "ops": ["sum"],
+          "fields": ["total"],
+          "as": ["stateTotal"]
+        },
+        {
+          "type": "window",
+          "sort": { "field": "stateTotal", "order": "descending" },
+          "ops": ["rank"],
+          "as": ["rank"]
+        }
+      ]
+    },
+    {
+      "name": "links",
+      "source": "aggregated",
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "state_totals",
+          "key": "soe",
+          "fields": ["soe"],
+          "values": ["rank"],
+          "as": ["state_rank"]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.state_rank <= TopStates ? datum.soe : 'Other States'",
+          "as": "state_g"
+        },
+        {
+          "type": "aggregate",
+          "groupby": ["sub-region", "state_g"],
+          "ops": ["sum"],
+          "fields": ["total"],
+          "as": ["value"]
+        },
+        {
+          "type": "formula",
+          "expr": "datum['sub-region'] + '|' + datum.state_g",
+          "as": "key"
+        }
+      ]
+    },
+    {
+      "name": "nodes",
+      "source": "links",
+      "transform": [
+        {
+          "type": "fold",
+          "fields": ["sub-region", "state_g"],
+          "as": ["_stack_name", "grpId"]
+        },
+        {
+          "type": "formula",
+          "expr": "datum._stack_name === 'sub-region' ? 'stk1' : 'stk2'",
+          "as": "stack"
+        },
+        {
+          "type": "formula",
+          "expr": "datum._stack_name === 'sub-region' ? datum['sub-region'] + '|' + datum.state_g : datum.state_g + '|' + datum['sub-region']",
+          "as": "sortField"
+        },
+        {
+          "type": "stack",
+          "groupby": ["stack"],
+          "sort": { "field": "sortField", "order": "descending" },
+          "field": "value"
+        },
+        { "type": "formula", "expr": "(datum.y0 + datum.y1) / 2", "as": "yc" }
+      ]
+    },
+    {
+      "name": "groups",
+      "source": "links",
+      "transform": [
+        {
+          "type": "fold",
+          "fields": ["sub-region", "state_g"],
+          "as": ["_stack_name", "grpId"]
+        },
+        {
+          "type": "formula",
+          "expr": "datum._stack_name === 'sub-region' ? 'stk1' : 'stk2'",
+          "as": "stack"
+        },
+        {
+          "type": "aggregate",
+          "groupby": ["stack", "grpId"],
+          "ops": ["sum"],
+          "fields": ["value"],
+          "as": ["total"]
+        },
+        {
+          "type": "stack",
+          "groupby": ["stack"],
+          "sort": { "field": "grpId", "order": "descending" },
+          "field": "total"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.stack === 'stk1' ? leftX : rightX",
+          "as": "x"
+        },
+        { "type": "formula", "expr": "(datum.y0 + datum.y1) / 2", "as": "yc" }
+      ]
+    },
+    {
+      "name": "groups_stk1",
+      "source": "groups",
+      "transform": [{ "type": "filter", "expr": "datum.stack === 'stk1'" }]
+    },
+    {
+      "name": "groups_stk2",
+      "source": "groups",
+      "transform": [{ "type": "filter", "expr": "datum.stack === 'stk2'" }]
+    },
+    {
+      "name": "nodes_stk1",
+      "source": "nodes",
+      "transform": [{ "type": "filter", "expr": "datum.stack === 'stk1'" }]
+    },
+    {
+      "name": "nodes_stk2",
+      "source": "nodes",
+      "transform": [{ "type": "filter", "expr": "datum.stack === 'stk2'" }]
+    },
+    {
+      "name": "edges",
+      "source": "nodes_stk1",
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "nodes_stk2",
+          "key": "key",
+          "fields": ["key"],
+          "as": ["target"]
+        },
+        { "type": "filter", "expr": "datum.target" },
+        {
+          "type": "linkpath",
+          "orient": "horizontal",
+          "shape": "diagonal",
+          "sourceX": { "expr": "leftX + nodeWidth" },
+          "sourceY": { "expr": "scale('y', datum.yc)" },
+          "targetX": { "expr": "rightX" },
+          "targetY": { "expr": "scale('y', datum.target.yc)" }
+        }
+      ]
     }
   ],
-  "transform": [
+
+  "scales": [
     {
-      "filter": "(genderSelection === 'All' || datum.gender === genderSelection)"
-    }
-  ],
-  "config": {
-    "view": {
-      "strokeWidth": 0,
-      "step": 13
+      "name": "y",
+      "type": "linear",
+      "domain": { "data": "groups", "field": "y1" },
+      "range": [0, { "signal": "height" }],
+      "nice": false,
+      "zero": true
     },
-    "axis": {
-      "domain": false,
-      "labelColor": "#9494a8",
-      "titleColor": "#9494a8"
-    },
-    "legend": {
-      "labelColor": "#9494a8",
-      "titleColor": "#9494a8"
-    }
-  },
-  "mark": {
-    "type": "rect",
-    "stroke": "#2d2d3f",
-    "strokeWidth": 1,
-    "cornerRadius": 5
-  },
-  "encoding": {
-    "x": {
-      "field": "soe",
+    {
+      "name": "color",
       "type": "ordinal",
-      "title": "State of Arrival",
-      "axis": {
-        "labelAngle": 0
-      }
-    },
-    "y": {
-      "field": "gender",
-      "type": "ordinal",
-      "title": "Gender"
-    },
-    "color": {
-      "field": "value",
-      "type": "quantitative",
-      "legend": {
-        "title": "Arrivals Count"
+      "domain": {
+        "data": "raw",
+        "field": "sub-region",
+        "sort": true
       },
-      "scale": {
-        "domain": [41, 10000, 300000, 8400000, 11200000, 14000000],
-        "range": ["#2a1a3a", "#5b2d6e", "#8b5cf6", "#a78bfa", "#c4b5fd"]
+      "range": { "scheme": "category20" }
+    }
+  ],
+
+  "marks": [
+    {
+      "type": "rect",
+      "zindex": 1,
+      "from": { "data": "groups" },
+      "encode": {
+        "update": {
+          "x": { "field": "x" },
+          "width": { "signal": "nodeWidth" },
+          "y": { "scale": "y", "field": "y0" },
+          "y2": { "scale": "y", "field": "y1" },
+          "fill": {
+            "signal": "datum.stack === 'stk1' ? scale('color', datum.grpId) : '#3d3d5c'"
+          },
+          "opacity": { "value": 0.85 },
+          "stroke": { "value": "#1a1a25" },
+          "strokeWidth": { "value": 1 },
+          "tooltip": {
+            "signal": "datum.grpId + ': ' + format(datum.total, ',.0f') + ' arrivals'"
+          }
+        }
       }
     },
-    "tooltip": [
-      {
-        "field": "value",
-        "type": "quantitative",
-        "title": "Arrivals",
-        "format": ",.0f"
+    {
+      "type": "path",
+      "zindex": 0,
+      "from": { "data": "edges" },
+      "clip": true,
+      "encode": {
+        "update": {
+          "path": { "field": "path" },
+          "stroke": { "scale": "color", "field": "sub-region" },
+          "strokeOpacity": { "value": 0.3 },
+          "strokeWidth": { "scale": "y", "field": "value" },
+          "fill": { "value": null },
+          "tooltip": {
+            "signal": "datum['sub-region'] + ' → ' + datum.state_g + ': ' + format(datum.value, ',.0f')"
+          }
+        }
       }
-    ]
-  }
+    },
+    {
+      "type": "text",
+      "zindex": 2,
+      "from": { "data": "groups_stk1" },
+      "encode": {
+        "update": {
+          "x": { "signal": "leftX + nodeWidth/2" },
+          "y": { "scale": "y", "field": "yc" },
+          "align": { "value": "center" },
+          "baseline": { "value": "middle" },
+          "text": { "field": "grpId" },
+          "fill": { "value": "#e4e4ec" },
+          "fontSize": { "value": 13 },
+          "fontWeight": { "value": "bold" }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "zindex": 2,
+      "from": { "data": "groups_stk2" },
+      "encode": {
+        "update": {
+          "x": { "signal": "rightX + nodeWidth/2" },
+          "y": { "scale": "y", "field": "yc" },
+          "align": { "value": "center" },
+          "baseline": { "value": "middle" },
+          "text": { "field": "grpId" },
+          "fill": { "value": "#e4e4ec" },
+          "fontSize": { "value": 13 },
+          "fontWeight": { "value": "bold" }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "zindex": 3,
+      "encode": {
+        "update": {
+          "x": { "signal": "leftX + nodeWidth/2" },
+          "y": { "value": -20 },
+          "align": { "value": "center" },
+          "baseline": { "value": "bottom" },
+          "text": { "value": "Sub-Region of Origin" },
+          "fill": { "value": "#a78bfa" },
+          "fontSize": { "value": 15 },
+          "fontWeight": { "value": "bold" }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "zindex": 3,
+      "encode": {
+        "update": {
+          "x": { "signal": "rightX + nodeWidth/2" },
+          "y": { "value": -20 },
+          "align": { "value": "center" },
+          "baseline": { "value": "bottom" },
+          "text": { "value": "State of Arrival" },
+          "fill": { "value": "#a78bfa" },
+          "fontSize": { "value": 15 },
+          "fontWeight": { "value": "bold" }
+        }
+      }
+    }
+  ]
 }
