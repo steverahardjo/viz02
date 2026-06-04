@@ -6,12 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Foreign Arrivals to Malaysia (2020–2024)</title>
 
-    <!-- Import Vega & Vega-Lite -->
     <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.1.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.17.0"></script>
 
-    <!-- Import pure.css -->
     <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.3/build/pure-min.css"
         integrity="sha384-cg6SkqEOCV1NbJoCu11+bm0NvBRc8IYLRGXkmNrqUBfTjmMYwNKPWBTIKyw9mHNJ" crossorigin="anonymous">
 
@@ -33,7 +31,7 @@
             --highlight-bg: rgba(139, 92, 246, 0.15);
             --highlight-border: rgba(139, 92, 246, 0.35);
             --radius: 8px;
-            --gap: 24px;
+            --gap: 20px;
         }
 
         * {
@@ -51,7 +49,6 @@
             padding: 40px 20px;
         }
 
-        /* ── Header ───────────────────────────── */
         .page-header {
             text-align: center;
             padding: 32px 20px 48px;
@@ -74,7 +71,7 @@
             letter-spacing: 0.01em;
         }
 
-        .page-header .accent-dot {
+        .accent-dot {
             display: inline-block;
             width: 8px;
             height: 8px;
@@ -94,7 +91,6 @@
             background: var(--accent-gold);
         }
 
-        /* ── Main Container ──────────────────── */
         .main-grid {
             max-width: 1300px;
             margin: 0 auto;
@@ -103,34 +99,22 @@
             gap: var(--gap);
         }
 
-        /* ── Section Cards ───────────────────── */
         .section {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section.split {
             display: grid;
-            gap: 24px;
-        }
-
-        .section.side-by-side {
-            grid-template-columns: 3fr 2fr;
-        }
-
-        .section.side-by-side.chart-heavy {
             grid-template-columns: 2fr 1fr;
+            gap: 20px;
         }
 
-        .section.full-width {
-            grid-template-columns: 1fr;
-        }
-
-        .section.asymmetric {
-            grid-template-columns: 2fr 1fr;
-            align-items: stretch;
-        }
-
-        /* ── Chart Containers ────────────────── */
         .chart-box {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -143,10 +127,6 @@
             overflow: hidden;
         }
 
-        .chart-box.wide {
-            grid-column: 1 / -1;
-        }
-
         .chart-stack {
             display: flex;
             flex-direction: column;
@@ -154,17 +134,16 @@
             min-width: 0;
         }
 
-        /* ── Text Cards ──────────────────────── */
         .text-card {
             background: var(--bg-text);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 20px 24px;
+            padding: 18px 22px;
             font-size: 14px;
             color: var(--text-secondary);
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             min-width: 0;
         }
 
@@ -192,7 +171,7 @@
         }
 
         .text-card .stat {
-            font-size: 1.4em;
+            font-size: 1.35em;
             font-weight: 700;
             color: var(--text-primary);
             letter-spacing: -0.01em;
@@ -206,7 +185,6 @@
             margin-top: 4px;
         }
 
-        /* ── Footer ──────────────────────────── */
         .footer-citations {
             max-width: 1300px;
             margin: var(--gap) auto 0;
@@ -229,11 +207,8 @@
             text-decoration: underline;
         }
 
-        /* ── Responsive ──────────────────────── */
         @media (max-width: 900px) {
-            .section.side-by-side,
-            .section.chart-heavy,
-            .section.asymmetric {
+            .section.split {
                 grid-template-columns: 1fr;
             }
 
@@ -250,7 +225,6 @@
 
 <body>
 
-    <!-- ═══════════ HEADER ═══════════ -->
     <header class="page-header">
         <h1>Foreign Arrivals to Malaysia</h1>
         <p class="subtitle">
@@ -260,123 +234,128 @@
         </p>
     </header>
 
-    <!-- ═══════════ MAIN GRID ═══════════ -->
     <div class="main-grid">
 
-        <!-- ── SECTION 1: Flow Map + Intro ── -->
-        <section class="section side-by-side">
+        <!-- ── SECTION 1: Flow Map ── -->
+        <section class="section">
             <div id="map" class="chart-box"></div>
             <div class="text-card">
-                <h3>Where do visitors come from?</h3>
+                <h3>Origins: where visitors come from</h3>
                 <p>
                     Foreign nationals enter Malaysia through various ports across
-                    <span class="highlight">14 states</span>. Use the month dropdown to
-                    scrub through time and the sub-region filter to focus on specific
-                    parts of the world.
+                    <span class="highlight">14 states</span>. Use the month dropdown
+                    to scrub through time and the sub-region filter to isolate
+                    specific parts of the world.
                 </p>
                 <p>
-                    <span class="highlight">Singapore</span> dominates entries &mdash;
-                    visible in the dense flow lines and the heat map
-                    (<strong>Johor</strong> records the highest arrivals by far).
-                </p>
-                <p>
-                    You can also spot a gradual
-                    <span class="highlight">uptick from Eastern Europe</span> after
-                    February 2022, correlated with the Russo-Ukrainian War.
+                    <span class="highlight">Singapore</span> dominates entries — the
+                    dense flow lines and heavy bubble at the southern tip of the
+                    Malay Peninsula speak to a porous land border. Daily cross-border
+                    commuters, weekend tourists, and business travellers all funnel
+                    through <strong>Johor</strong>.
                 </p>
                 <div class="note">
-                    Data: arrivals_soe, grouped by country, state, and month.
+                    Source: arrivals_soe, grouped by country, state, and month &middot;
+                    Bubble size = total arrivals &middot; Purple rules = origin→Malaysia paths
                 </div>
             </div>
         </section>
 
         <!-- ── SECTION 2: Timeline Streamgraph ── -->
-        <section class="section full-width">
+        <section class="section">
             <div id="stream" class="chart-box"></div>
-            <div class="text-card" style="max-width: 100%;">
-                <h3>How did arrivals change over time?</h3>
+            <div class="text-card">
+                <h3>Rhythm: the pulse of arrivals over time</h3>
                 <p>
-                    The overall flow shows <strong>sharp dips</strong> during worldwide
-                    immigration restrictions from
-                    <span class="highlight">COVID-19</span> (WHO pandemic declaration
-                    March 2020), followed by a recovery after Malaysia reopened borders
-                    in <strong>April 2022</strong>. Click legend items to isolate a
-                    sub-region.
+                    The streamgraph reveals the <strong>seasonal heartbeat</strong>
+                    of foreign arrivals. Click legend items to spotlight a single
+                    sub-region — watch how
+                    <span class="highlight">South-eastern Asia</span> dominates the
+                    baseline while <span class="highlight">Eastern Asia</span> surges
+                    around Lunar New Year.
                 </p>
                 <p>
-                    Seasonal spikes align with
-                    <span class="highlight">Lunar New Year</span> and
-                    <span class="highlight">summer holidays</span>. The tourism sector
-                    contributes roughly <span class="stat">0.3% of GDP</span> &mdash;
-                    these trends track closely with economic impact.
+                    <strong>COVID-19</strong> (March 2020 WHO declaration) cratered
+                    arrivals to near-zero. Recovery began when Malaysia reopened
+                    borders in <strong>April 2022</strong>. A subtle
+                    <span class="highlight">Eastern European uptick</span> follows
+                    the Russo-Ukrainian War outbreak (Feb 2022). The tourism sector
+                    contributes roughly <span class="stat">0.3% of GDP</span> — these
+                    curves mirror economic impact directly.
                 </p>
             </div>
         </section>
 
-        <!-- ── SECTION 3: Sankey Diagram ── -->
-        <section class="section full-width">
+        <!-- ── SECTION 3: Sankey ── -->
+        <section class="section">
             <div class="chart-box" style="padding: 0;">
                 <div id="sankey" style="width: 100%;"></div>
             </div>
-            <div class="text-card" style="max-width: 100%;">
-                <h3>Gender breakdown of arrivals by state</h3>
+            <div class="text-card">
+                <h3>Flow: gender split across entry states</h3>
                 <p>
-                    This <strong>sankey diagram</strong> shows how
-                    <span class="highlight">male</span> and
-                    <span class="highlight">female</span> arrivals flow into
-                    each <strong>Malaysian state</strong>. The width of each band
-                    represents the arrival volume for that gender–state pair.
-                    <strong>Male arrivals consistently outnumber female</strong>
-                    across every state — the two gender nodes on the left are
-                    nearly equal in height, but the flow patterns on the right
-                    reveal which states receive the most arrivals.
+                    The sankey tracks how <span class="highlight">male</span> and
+                    <span class="highlight">female</span> arrivals distribute across
+                    Malaysia's states. Flow thickness encodes arrival volume — hover
+                    any band or block for exact figures.
                 </p>
                 <p>
-                    <strong>Johor</strong> and <strong>Selangor</strong> dominate
-                    the right column, absorbing the largest share of both male
-                    and female arrivals. This reflects not only tourism but also
-                    Malaysia's reliance on foreign labour — around
-                    <span class="stat">3.3 million</span> workers in the
+                    <strong>Male arrivals outnumber female in every state</strong>,
+                    but the gap varies. <strong>Johor</strong> and
+                    <strong>Selangor</strong> absorb the largest share of both
+                    genders, serving as the country's primary entry corridors
+                    (land border and airports respectively). States like
+                    <strong>Sabah</strong> and <strong>Sarawak</strong> on Borneo
+                    show a narrower male-to-female ratio, hinting at different
+                    arrival profiles — possibly more tourism-driven than
+                    labour-driven.
+                </p>
+                <p>
+                    This male skew is inseparable from Malaysia's
                     <span class="highlight">3D sector</span> (Dirty, Dangerous,
-                    Demeaning), spanning both genders though skewed male.
-                    Undocumented entrants add roughly another
-                    <span class="stat">15%</span> of the population, primarily from
+                    Demeaning) labour demand. Officially,
+                    <span class="stat">3.3 million</span> foreign workers are
+                    documented, with undocumented entrants adding roughly
+                    <span class="stat">15%</span> more — predominantly from
                     <span class="highlight">Indonesia, Bangladesh, and Myanmar</span>.
                 </p>
             </div>
         </section>
 
         <!-- ── SECTION 4: Bubble Chart ── -->
-        <section class="section side-by-side">
+        <section class="section">
             <div id="bubble" class="chart-box"></div>
             <div class="text-card">
-                <h3>What drives tourism decisions?</h3>
+                <h3>Gravity: distance, wealth, and the decision to travel</h3>
                 <p>
-                    <strong>Distance</strong> and <strong>GDP per capita</strong>
-                    strongly shape arrival patterns. Nearby
-                    <span class="highlight">Singapore</span> and
-                    <span class="highlight">Thailand</span> see heavy cross-border
-                    traffic &mdash; daily commutes through Johor Bahru are a major
-                    contributor.
+                    Each bubble is a source country. The x-axis shows
+                    <strong>distance from Malaysia</strong>, the y-axis shows
+                    <strong>GDP per capita</strong>, and bubble size represents
+                    <strong>total arrivals</strong>. Use the range sliders to zoom
+                    into a specific distance or income band.
                 </p>
                 <p>
-                    <span class="highlight">China and India</span> are drawn by
-                    cultural ties and Malaysia's rich heritage. Lower living costs
-                    (illustrated by the Big Mac Index) make Malaysia more affordable
-                    than <span class="highlight">Japan, South Korea, and
-                        Australia</span>.
+                    <span class="highlight">Singapore</span> sits at the extreme
+                    near-left: minimal distance, massive arrival volume. Nearby
+                    <span class="highlight">Thailand</span> follows a similar
+                    pattern. At the other end,
+                    <span class="highlight">the USA</span> defies the distance
+                    penalty — its high GDP per capita offsets the 15,000+ km trip.
                 </p>
                 <p>
-                    <span class="highlight">The USA</span> is an outlier: despite the
-                    long distance, visitor numbers remain high &mdash; higher
-                    disposable income offsets travel costs. Use the sliders to zoom
-                    into specific distance or GDP ranges.
+                    The dashed gold line marks Malaysia's own GDP per capita
+                    (<strong>$11,993 USD</strong>). Countries above this line are
+                    wealthier than Malaysia; those below are less affluent. Notice
+                    how <span class="highlight">China and India</span> — despite
+                    being below the line — still send large volumes, driven by
+                    cultural proximity and the appeal of lower travel costs relative
+                    to other destinations.
                 </p>
             </div>
         </section>
 
         <!-- ── SECTION 5: Trellis + Bump + Isotype ── -->
-        <section class="section asymmetric">
+        <section class="section split">
             <div class="chart-stack">
                 <div id="trellis" class="chart-box"></div>
                 <div id="bump" class="chart-box"></div>
@@ -386,13 +365,24 @@
                 <div class="text-card" style="flex: 0;">
                     <h3>Spending &amp; Rankings</h3>
                     <p>
-                        Tourist expenditure is dominated by
-                        <span class="highlight">shopping and accommodation</span>.
-                        Overall, Malaysia has risen to
+                        Tourist wallets open widest for
+                        <span class="highlight">shopping and accommodation</span>
+                        — together accounting for over half of all expenditure across
+                        every recorded year. Use the year dropdown to compare
+                        pre-COVID (2019) versus the recovery years (2022–2023).
+                    </p>
+                    <p>
+                        Malaysia's tourism resurgence is clearest in the bump chart:
+                        after years trailing Thailand, Malaysia claimed
                         <span class="stat">1st place</span> in Southeast Asian
-                        foreign arrivals, surpassing long-time leader Thailand.
-                        The Big Mac Index (right) shows relative affordability
-                        vs. top source countries.
+                        arrivals from 2020 onward. Use the highlight dropdown to
+                        track any country's trajectory.
+                    </p>
+                    <p>
+                        The Big Mac Index (right) reinforces the affordability story:
+                        at <strong>$3.42 adjusted</strong>, Malaysia is cheaper than
+                        every top source country except Indonesia and the
+                        Philippines.
                     </p>
                 </div>
             </div>
@@ -400,7 +390,6 @@
 
     </div>
 
-    <!-- ═══════════ FOOTER ═══════════ -->
     <footer class="footer-citations">
         <p>
             Tourism Malaysia &middot;
@@ -414,15 +403,14 @@
         </p>
     </footer>
 
-    <!-- ═══════════ SCRIPTS ═══════════ -->
     <script type="text/javascript">
-        var map = "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/js/flow_map.vg.json";
-        var bubble = "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/js/bubblechart.vg.json";
-        var streamgraph = "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/js/timeline.vg.json";
-        var isotype = "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/js/isotype.vg.json";
-        var trellis = "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/js/Trellis_radial.vg.json";
-        var bump = "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/js/bumpchart.vg.json";
-        var sankey = "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/js/sankey.vg.json";
+        var map = "src/js/flow_map.vg.json";
+        var bubble = "src/js/bubblechart.vg.json";
+        var streamgraph = "src/js/timeline.vg.json";
+        var isotype = "src/js/isotype.vg.json";
+        var trellis = "src/js/Trellis_radial.vg.json";
+        var bump = "src/js/bumpchart.vg.json";
+        var sankey = "src/js/sankey.vg.json";
 
         vegaEmbed('#map', map, { "actions": false });
         vegaEmbed('#stream', streamgraph, { "actions": false });
