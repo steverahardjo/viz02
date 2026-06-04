@@ -1,54 +1,41 @@
 {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
-  "description": "Sankey: Sub-region → State arrival flows",
+  "description": "Sankey: Gender → State arrival flows",
   "background": "#1a1a25",
-  "padding": { "top": 40, "bottom": 20, "left": 60, "right": 60 },
+  "padding": { "top": 40, "bottom": 20, "left": 20, "right": 20 },
   "autosize": { "type": "fit", "contains": "padding", "resize": true },
 
   "signals": [
     { "name": "nodeWidth", "value": 100 },
     { "name": "columnGap", "value": 500 },
-    { "name": "labelPadL", "value": 50 },
-    { "name": "labelPadR", "value": 50 },
+    { "name": "labelPadL", "value": 20 },
+    { "name": "labelPadR", "value": 20 },
     { "name": "leftX", "update": "labelPadL" },
     { "name": "rightX", "update": "leftX + nodeWidth + columnGap" },
     { "name": "width", "update": "rightX + nodeWidth + labelPadR" },
     { "name": "height", "value": 520 },
-    { "name": "TopStates", "value": 5 }
+    { "name": "TopStates", "value": 7 }
   ],
 
   "data": [
     {
       "name": "raw",
-      "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/grouped_arrivals.csv",
+      "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/sankey.csv",
       "format": { "type": "csv" },
       "transform": [
-        { "type": "formula", "expr": "toNumber(datum.arrivals)", "as": "value" },
-        { "type": "filter", "expr": "isValid(datum['sub-region']) && isValid(datum.soe) && datum.value > 0" }
-      ]
-    },
-    {
-      "name": "aggregated",
-      "source": "raw",
-      "transform": [
-        {
-          "type": "aggregate",
-          "groupby": ["sub-region", "soe"],
-          "ops": ["sum"],
-          "fields": ["value"],
-          "as": ["total"]
-        }
+        { "type": "formula", "expr": "toNumber(datum.value)", "as": "value" },
+        { "type": "filter", "expr": "datum.value > 0" }
       ]
     },
     {
       "name": "state_totals",
-      "source": "aggregated",
+      "source": "raw",
       "transform": [
         {
           "type": "aggregate",
           "groupby": ["soe"],
           "ops": ["sum"],
-          "fields": ["total"],
+          "fields": ["value"],
           "as": ["stateTotal"]
         },
         {
@@ -61,7 +48,7 @@
     },
     {
       "name": "links",
-      "source": "aggregated",
+      "source": "raw",
       "transform": [
         {
           "type": "lookup",
@@ -78,14 +65,14 @@
         },
         {
           "type": "aggregate",
-          "groupby": ["sub-region", "state_g"],
+          "groupby": ["gender", "state_g"],
           "ops": ["sum"],
-          "fields": ["total"],
+          "fields": ["value"],
           "as": ["value"]
         },
         {
           "type": "formula",
-          "expr": "datum['sub-region'] + '|' + datum.state_g",
+          "expr": "datum.gender + '|' + datum.state_g",
           "as": "key"
         }
       ]
@@ -96,17 +83,17 @@
       "transform": [
         {
           "type": "fold",
-          "fields": ["sub-region", "state_g"],
+          "fields": ["gender", "state_g"],
           "as": ["_stack_name", "grpId"]
         },
         {
           "type": "formula",
-          "expr": "datum._stack_name === 'sub-region' ? 'stk1' : 'stk2'",
+          "expr": "datum._stack_name === 'gender' ? 'stk1' : 'stk2'",
           "as": "stack"
         },
         {
           "type": "formula",
-          "expr": "datum._stack_name === 'sub-region' ? datum['sub-region'] + '|' + datum.state_g : datum.state_g + '|' + datum['sub-region']",
+          "expr": "datum._stack_name === 'gender' ? datum.gender + '|' + datum.state_g : datum.state_g + '|' + datum.gender",
           "as": "sortField"
         },
         {
@@ -124,12 +111,12 @@
       "transform": [
         {
           "type": "fold",
-          "fields": ["sub-region", "state_g"],
+          "fields": ["gender", "state_g"],
           "as": ["_stack_name", "grpId"]
         },
         {
           "type": "formula",
-          "expr": "datum._stack_name === 'sub-region' ? 'stk1' : 'stk2'",
+          "expr": "datum._stack_name === 'gender' ? 'stk1' : 'stk2'",
           "as": "stack"
         },
         {
@@ -208,14 +195,10 @@
       "zero": true
     },
     {
-      "name": "color",
+      "name": "genderColor",
       "type": "ordinal",
-      "domain": {
-        "data": "raw",
-        "field": "sub-region",
-        "sort": true
-      },
-      "range": { "scheme": "category20" }
+      "domain": ["male", "female"],
+      "range": ["#6174ed", "#e8719c"]
     }
   ],
 
@@ -231,7 +214,7 @@
           "y": { "scale": "y", "field": "y0" },
           "y2": { "scale": "y", "field": "y1" },
           "fill": {
-            "signal": "datum.stack === 'stk1' ? scale('color', datum.grpId) : '#3d3d5c'"
+            "signal": "datum.stack === 'stk1' ? scale('genderColor', datum.grpId) : '#3d3d5c'"
           },
           "opacity": { "value": 0.85 },
           "stroke": { "value": "#1a1a25" },
@@ -250,12 +233,12 @@
       "encode": {
         "update": {
           "path": { "field": "path" },
-          "stroke": { "scale": "color", "field": "sub-region" },
+          "stroke": { "scale": "genderColor", "field": "gender" },
           "strokeOpacity": { "value": 0.3 },
           "strokeWidth": { "scale": "y", "field": "value" },
           "fill": { "value": null },
           "tooltip": {
-            "signal": "datum['sub-region'] + ' → ' + datum.state_g + ': ' + format(datum.value, ',.0f')"
+            "signal": "datum.gender + ' → ' + datum.state_g + ': ' + format(datum.value, ',.0f') + ' arrivals'"
           }
         }
       }
@@ -272,7 +255,7 @@
           "baseline": { "value": "middle" },
           "text": { "field": "grpId" },
           "fill": { "value": "#e4e4ec" },
-          "fontSize": { "value": 13 },
+          "fontSize": { "value": 16 },
           "fontWeight": { "value": "bold" }
         }
       }
@@ -303,7 +286,7 @@
           "y": { "value": -20 },
           "align": { "value": "center" },
           "baseline": { "value": "bottom" },
-          "text": { "value": "Sub-Region of Origin" },
+          "text": { "value": "Gender" },
           "fill": { "value": "#a78bfa" },
           "fontSize": { "value": 15 },
           "fontWeight": { "value": "bold" }
