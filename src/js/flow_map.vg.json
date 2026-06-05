@@ -115,13 +115,17 @@
         { "filter": { "param": "dateSelection" } },
         { "filter": { "param": "subRegionSel", "empty": true } }
       ],
-      "mark": { "type": "circle", "color": "#e11d48", "opacity": 0.8 },
+      "mark": { "type": "circle", "size": 120, "opacity": 0.85, "stroke": "#ffffff", "strokeWidth": 0.5 },
       "encoding": {
         "longitude": { "field": "origin_longitude", "type": "quantitative" },
         "latitude": { "field": "origin_latitude", "type": "quantitative" },
-        "size": {
+        "color": {
           "field": "total_arrivals", "type": "quantitative",
-          "scale": { "type": "sqrt", "range": [20, 800] }
+          "scale": {
+            "type": "log",
+            "scheme": "orangered"
+          },
+          "legend": { "title": "Total Arrivals", "labelFontSize": 11, "titleFontSize": 12 }
         },
         "tooltip": [
           { "field": "country", "type": "nominal", "title": "Country" },
