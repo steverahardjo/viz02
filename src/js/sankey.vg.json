@@ -1,29 +1,62 @@
 {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
-  "description": "Sankey: Gender → State arrival flows",
+  "description": "Sankey: Gender \u2192 State arrival flows",
   "background": "#ffffff",
-  "width": 780,
-  "height": 520,
-  "padding": { "top": 40, "bottom": 20, "left": 30, "right": 30 },
-
+  "width": 860,
+  "height": 620,
+  "padding": {
+    "top": 44,
+    "bottom": 34,
+    "left": 30,
+    "right": 30
+  },
   "signals": [
-    { "name": "nodeWidth", "value": 100 },
-    { "name": "columnGap", "value": 400 },
-    { "name": "labelPadL", "value": 40 },
-    { "name": "labelPadR", "value": 40 },
-    { "name": "leftX", "update": "labelPadL" },
-    { "name": "rightX", "update": "leftX + nodeWidth + columnGap" },
-    { "name": "TopStates", "value": 7 }
+    {
+      "name": "nodeWidth",
+      "value": 100
+    },
+    {
+      "name": "columnGap",
+      "value": 460
+    },
+    {
+      "name": "labelPadL",
+      "value": 40
+    },
+    {
+      "name": "labelPadR",
+      "value": 40
+    },
+    {
+      "name": "leftX",
+      "update": "labelPadL"
+    },
+    {
+      "name": "rightX",
+      "update": "leftX + nodeWidth + columnGap"
+    },
+    {
+      "name": "TopStates",
+      "value": 4
+    }
   ],
-
   "data": [
     {
       "name": "raw",
       "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/sankey.csv",
-      "format": { "type": "csv" },
+      "format": {
+        "type": "csv"
+      },
       "transform": [
-        { "type": "formula", "expr": "toNumber(datum.value)", "as": "value" },
-        { "type": "filter", "expr": "datum.value > 0" }
+        {
+          "type": "formula",
+          "expr": "toNumber(datum.value)",
+          "as": "value"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.value > 0"
+        }
       ]
     },
     {
@@ -32,13 +65,31 @@
       "transform": [
         {
           "type": "aggregate",
-          "groupby": ["soe"],
-          "ops": ["sum"], "fields": ["value"], "as": ["stateTotal"]
+          "groupby": [
+            "soe"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "value"
+          ],
+          "as": [
+            "stateTotal"
+          ]
         },
         {
           "type": "window",
-          "sort": { "field": "stateTotal", "order": "descending" },
-          "ops": ["rank"], "as": ["rank"]
+          "sort": {
+            "field": "stateTotal",
+            "order": "descending"
+          },
+          "ops": [
+            "rank"
+          ],
+          "as": [
+            "rank"
+          ]
         }
       ]
     },
@@ -50,8 +101,15 @@
           "type": "lookup",
           "from": "state_totals",
           "key": "soe",
-          "fields": ["soe"],
-          "values": ["rank"], "as": ["state_rank"]
+          "fields": [
+            "soe"
+          ],
+          "values": [
+            "rank"
+          ],
+          "as": [
+            "state_rank"
+          ]
         },
         {
           "type": "formula",
@@ -60,8 +118,34 @@
         },
         {
           "type": "aggregate",
-          "groupby": ["gender", "state_g"],
-          "ops": ["sum"], "fields": ["value"], "as": ["value"]
+          "groupby": [
+            "gender",
+            "state_g"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "value"
+          ],
+          "as": [
+            "value"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "groupby": [
+            "state_g"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "value"
+          ],
+          "as": [
+            "stateTotal"
+          ]
         },
         {
           "type": "formula",
@@ -76,8 +160,14 @@
       "transform": [
         {
           "type": "fold",
-          "fields": ["gender", "state_g"],
-          "as": ["_stack_name", "grpId"]
+          "fields": [
+            "gender",
+            "state_g"
+          ],
+          "as": [
+            "_stack_name",
+            "grpId"
+          ]
         },
         {
           "type": "formula",
@@ -86,16 +176,25 @@
         },
         {
           "type": "formula",
-          "expr": "datum._stack_name === 'gender' ? datum.gender + '|' + datum.state_g : datum.state_g + '|' + datum.gender",
+          "expr": "datum._stack_name === 'gender' ? '0' : format(1000000000 - datum.stateTotal, '010d')",
           "as": "sortField"
         },
         {
           "type": "stack",
-          "groupby": ["stack"],
-          "sort": { "field": "sortField", "order": "descending" },
+          "groupby": [
+            "stack"
+          ],
+          "sort": {
+            "field": "sortField",
+            "order": "ascending"
+          },
           "field": "value"
         },
-        { "type": "formula", "expr": "(datum.y0 + datum.y1) / 2", "as": "yc" }
+        {
+          "type": "formula",
+          "expr": "(datum.y0 + datum.y1) / 2",
+          "as": "yc"
+        }
       ]
     },
     {
@@ -104,8 +203,14 @@
       "transform": [
         {
           "type": "fold",
-          "fields": ["gender", "state_g"],
-          "as": ["_stack_name", "grpId"]
+          "fields": [
+            "gender",
+            "state_g"
+          ],
+          "as": [
+            "_stack_name",
+            "grpId"
+          ]
         },
         {
           "type": "formula",
@@ -114,13 +219,29 @@
         },
         {
           "type": "aggregate",
-          "groupby": ["stack", "grpId"],
-          "ops": ["sum"], "fields": ["value"], "as": ["total"]
+          "groupby": [
+            "stack",
+            "grpId"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "fields": [
+            "value"
+          ],
+          "as": [
+            "total"
+          ]
         },
         {
           "type": "stack",
-          "groupby": ["stack"],
-          "sort": { "field": "grpId", "order": "descending" },
+          "groupby": [
+            "stack"
+          ],
+          "sort": {
+            "field": "total",
+            "order": "descending"
+          },
           "field": "total"
         },
         {
@@ -128,28 +249,52 @@
           "expr": "datum.stack === 'stk1' ? leftX : rightX",
           "as": "x"
         },
-        { "type": "formula", "expr": "(datum.y0 + datum.y1) / 2", "as": "yc" }
+        {
+          "type": "formula",
+          "expr": "(datum.y0 + datum.y1) / 2",
+          "as": "yc"
+        }
       ]
     },
     {
       "name": "groups_stk1",
       "source": "groups",
-      "transform": [{ "type": "filter", "expr": "datum.stack === 'stk1'" }]
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.stack === 'stk1'"
+        }
+      ]
     },
     {
       "name": "groups_stk2",
       "source": "groups",
-      "transform": [{ "type": "filter", "expr": "datum.stack === 'stk2'" }]
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.stack === 'stk2'"
+        }
+      ]
     },
     {
       "name": "nodes_stk1",
       "source": "nodes",
-      "transform": [{ "type": "filter", "expr": "datum.stack === 'stk1'" }]
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.stack === 'stk1'"
+        }
+      ]
     },
     {
       "name": "nodes_stk2",
       "source": "nodes",
-      "transform": [{ "type": "filter", "expr": "datum.stack === 'stk2'" }]
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.stack === 'stk2'"
+        }
+      ]
     },
     {
       "name": "edges",
@@ -159,56 +304,102 @@
           "type": "lookup",
           "from": "nodes_stk2",
           "key": "key",
-          "fields": ["key"],
-          "as": ["target"]
+          "fields": [
+            "key"
+          ],
+          "as": [
+            "target"
+          ]
         },
-        { "type": "filter", "expr": "datum.target" },
+        {
+          "type": "filter",
+          "expr": "datum.target"
+        },
         {
           "type": "linkpath",
           "orient": "horizontal",
           "shape": "diagonal",
-          "sourceX": { "expr": "leftX + nodeWidth" },
-          "sourceY": { "expr": "scale('y', datum.yc)" },
-          "targetX": { "expr": "rightX" },
-          "targetY": { "expr": "scale('y', datum.target.yc)" }
+          "sourceX": {
+            "expr": "leftX + nodeWidth"
+          },
+          "sourceY": {
+            "expr": "scale('y', datum.yc)"
+          },
+          "targetX": {
+            "expr": "rightX"
+          },
+          "targetY": {
+            "expr": "scale('y', datum.target.yc)"
+          }
         }
       ]
     }
   ],
-
   "scales": [
     {
       "name": "y",
       "type": "linear",
-      "domain": { "data": "groups", "field": "y1" },
-      "range": [0, { "signal": "height" }],
-      "nice": false, "zero": true
+      "domain": {
+        "data": "groups",
+        "field": "y1"
+      },
+      "range": [
+        0,
+        {
+          "signal": "height"
+        }
+      ],
+      "nice": false,
+      "zero": true
     },
     {
       "name": "genderColor",
       "type": "ordinal",
-      "domain": ["male", "female"],
-      "range": ["#6174ed", "#e8719c"]
+      "domain": [
+        "male",
+        "female"
+      ],
+      "range": [
+        "#244b6b",
+        "#a8763c"
+      ]
     }
   ],
-
   "marks": [
     {
       "type": "rect",
       "zindex": 1,
-      "from": { "data": "groups" },
+      "from": {
+        "data": "groups"
+      },
       "encode": {
         "update": {
-          "x": { "field": "x" },
-          "width": { "signal": "nodeWidth" },
-          "y": { "scale": "y", "field": "y0" },
-          "y2": { "scale": "y", "field": "y1" },
-          "fill": {
-            "signal": "datum.stack === 'stk1' ? scale('genderColor', datum.grpId) : '#d1d1d6'"
+          "x": {
+            "field": "x"
           },
-          "opacity": { "value": 0.85 },
-          "stroke": { "value": "#ffffff" },
-          "strokeWidth": { "value": 1 },
+          "width": {
+            "signal": "nodeWidth"
+          },
+          "y": {
+            "scale": "y",
+            "field": "y0"
+          },
+          "y2": {
+            "scale": "y",
+            "field": "y1"
+          },
+          "fill": {
+            "signal": "datum.stack === 'stk1' ? scale('genderColor', datum.grpId) : '#d8dad6'"
+          },
+          "opacity": {
+            "value": 0.85
+          },
+          "stroke": {
+            "value": "#ffffff"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
           "tooltip": {
             "signal": "datum.grpId + ': ' + format(datum.total, ',.0f') + ' arrivals'"
           }
@@ -218,15 +409,29 @@
     {
       "type": "path",
       "zindex": 0,
-      "from": { "data": "edges" },
+      "from": {
+        "data": "edges"
+      },
       "clip": true,
       "encode": {
         "update": {
-          "path": { "field": "path" },
-          "stroke": { "scale": "genderColor", "field": "gender" },
-          "strokeOpacity": { "value": 0.3 },
-          "strokeWidth": { "scale": "y", "field": "value" },
-          "fill": { "value": null },
+          "path": {
+            "field": "path"
+          },
+          "stroke": {
+            "scale": "genderColor",
+            "field": "gender"
+          },
+          "strokeOpacity": {
+            "value": 0.3
+          },
+          "strokeWidth": {
+            "scale": "y",
+            "field": "value"
+          },
+          "fill": {
+            "value": null
+          },
           "tooltip": {
             "signal": "datum.gender + ' \u2192 ' + datum.state_g + ': ' + format(datum.value, ',.0f') + ' arrivals'"
           }
@@ -236,34 +441,78 @@
     {
       "type": "text",
       "zindex": 2,
-      "from": { "data": "groups_stk1" },
+      "from": {
+        "data": "groups_stk1"
+      },
       "encode": {
         "update": {
-          "x": { "signal": "leftX + nodeWidth/2" },
-          "y": { "scale": "y", "field": "yc" },
-          "align": { "value": "center" },
-          "baseline": { "value": "middle" },
-          "text": { "field": "grpId" },
-          "fill": { "value": "#363640" },
-          "fontSize": { "value": 16 },
-          "fontWeight": { "value": "bold" }
+          "x": {
+            "signal": "leftX + nodeWidth/2"
+          },
+          "y": {
+            "scale": "y",
+            "field": "yc"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "grpId"
+          },
+          "fill": {
+            "value": "#333c46"
+          },
+          "fontSize": {
+            "value": 15
+          },
+          "fontWeight": {
+            "value": 500
+          },
+          "font": {
+            "value": "Newsreader, Georgia, serif"
+          }
         }
       }
     },
     {
       "type": "text",
       "zindex": 2,
-      "from": { "data": "groups_stk2" },
+      "from": {
+        "data": "groups_stk2"
+      },
       "encode": {
         "update": {
-          "x": { "signal": "rightX + nodeWidth/2" },
-          "y": { "scale": "y", "field": "yc" },
-          "align": { "value": "center" },
-          "baseline": { "value": "middle" },
-          "text": { "field": "grpId" },
-          "fill": { "value": "#363640" },
-          "fontSize": { "value": 13 },
-          "fontWeight": { "value": "bold" }
+          "x": {
+            "signal": "rightX + nodeWidth/2"
+          },
+          "y": {
+            "scale": "y",
+            "field": "yc"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "grpId"
+          },
+          "fill": {
+            "value": "#333c46"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontWeight": {
+            "value": 500
+          },
+          "font": {
+            "value": "Newsreader, Georgia, serif"
+          }
         }
       }
     },
@@ -272,14 +521,33 @@
       "zindex": 3,
       "encode": {
         "update": {
-          "x": { "signal": "leftX + nodeWidth/2" },
-          "y": { "value": -20 },
-          "align": { "value": "center" },
-          "baseline": { "value": "bottom" },
-          "text": { "value": "Gender" },
-          "fill": { "value": "#a78bfa" },
-          "fontSize": { "value": 15 },
-          "fontWeight": { "value": "bold" }
+          "x": {
+            "signal": "leftX + nodeWidth/2"
+          },
+          "y": {
+            "value": -20
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "bottom"
+          },
+          "text": {
+            "value": "Gender"
+          },
+          "fill": {
+            "value": "#17212b"
+          },
+          "fontSize": {
+            "value": 15
+          },
+          "fontWeight": {
+            "value": 600
+          },
+          "font": {
+            "value": "Newsreader, Georgia, serif"
+          }
         }
       }
     },
@@ -288,14 +556,33 @@
       "zindex": 3,
       "encode": {
         "update": {
-          "x": { "signal": "rightX + nodeWidth/2" },
-          "y": { "value": -20 },
-          "align": { "value": "center" },
-          "baseline": { "value": "bottom" },
-          "text": { "value": "State of Arrival" },
-          "fill": { "value": "#a78bfa" },
-          "fontSize": { "value": 15 },
-          "fontWeight": { "value": "bold" }
+          "x": {
+            "signal": "rightX + nodeWidth/2"
+          },
+          "y": {
+            "value": -20
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "bottom"
+          },
+          "text": {
+            "value": "State of Arrival"
+          },
+          "fill": {
+            "value": "#17212b"
+          },
+          "fontSize": {
+            "value": 15
+          },
+          "fontWeight": {
+            "value": 600
+          },
+          "font": {
+            "value": "Newsreader, Georgia, serif"
+          }
         }
       }
     }

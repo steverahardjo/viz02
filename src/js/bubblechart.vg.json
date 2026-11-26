@@ -1,33 +1,40 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Distance, GDP per capita and 2023 arrivals for 69 source countries",
+  "title": null,
+  "background": "#ffffff",
+  "width": 700,
+  "height": 440,
   "data": {
     "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/bubbleChart_pictograph.csv"
   },
-  "title": "Comparing Countries: Distance, GDP, and Arrivals",
-  "background": "#ffffff",
-  "width": 500,
-  "height": 400,
   "params": [
     {
       "name": "distanceRange",
-      "value": [0, 20000],
+      "value": [
+        0,
+        20000
+      ],
       "bind": {
         "input": "range",
         "min": 0,
         "max": 20000,
         "step": 100,
-        "name": "Distance (km) "
+        "name": "Distance (km)"
       }
     },
     {
       "name": "gdpRange",
-      "value": [0, 110000],
+      "value": [
+        0,
+        110000
+      ],
       "bind": {
         "input": "range",
         "min": 0,
         "max": 110000,
         "step": 1000,
-        "name": "GDP per Capita "
+        "name": "GDP per capita (USD)"
       }
     }
   ],
@@ -42,61 +49,103 @@
   "layer": [
     {
       "mark": {
-        "type": "circle"
+        "type": "circle",
+        "opacity": 0.45,
+        "stroke": "#ffffff",
+        "strokeWidth": 0.8
       },
       "encoding": {
         "x": {
           "field": "Distance_km",
           "type": "quantitative",
           "axis": {
-            "title": "Distance (km)"
+            "title": null,
+            "tickCount": 8,
+            "gridDash": [
+              2,
+              3
+            ]
+          },
+          "scale": {
+            "padding": 16,
+            "zero": true
           }
         },
         "y": {
           "field": "gdp_capita",
           "type": "quantitative",
-          "title": "GDP per Capita (USD)",
-          "scale": {
-            "type": "linear"
-          },
           "axis": {
-            "title": "GDP per Capita"
+            "title": null,
+            "tickCount": 7,
+            "format": "~s",
+            "gridDash": [
+              2,
+              3
+            ]
+          },
+          "scale": {
+            "padding": 12,
+            "zero": true
           }
         },
         "size": {
           "field": "arrivals",
           "type": "quantitative",
-          "title": "Total Arrivals",
           "scale": {
-            "range": [20, 50, 80, 200, 250, 400, 800],
-            "domain": [200, 1000, 20000, 500000, 1000000, 5000000, 15000000]
-          }
-        },
-        "color": {
-          "field": "Distance_km",
-          "type": "quantitative",
-          "scale": {
-            "domain": [0, 1000, 5000, 10000, 20000],
-            "range": ["#34d399", "#22d3ee", "#a78bfa", "#fb7185", "#fbbf24"]
+            "type": "sqrt",
+            "domain": [
+              100,
+              15000000
+            ],
+            "range": [
+              12,
+              1400
+            ]
           },
-          "title": "Distance",
           "legend": null
         },
+        "color": {
+          "value": "#1f5673"
+        },
         "tooltip": [
-          { "field": "name", "type": "nominal", "title": "Country" },
-          { "field": "arrivals", "type": "quantitative", "title": "Number of Arrivals", "format": ",.0f" },
-          { "field": "Distance_km", "type": "quantitative", "title": "Distance to Malaysia (km)", "format": ",.0f" },
-          { "field": "gdp_capita", "type": "quantitative", "title": "GDP per Capita (USD)", "format": ",.0f" }
+          {
+            "field": "name",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "arrivals",
+            "type": "quantitative",
+            "title": "Arrivals, 2023",
+            "format": ",.0f"
+          },
+          {
+            "field": "Distance_km",
+            "type": "quantitative",
+            "title": "Distance from Malaysia (km)",
+            "format": ",.0f"
+          },
+          {
+            "field": "gdp_capita",
+            "type": "quantitative",
+            "title": "GDP per capita (USD)",
+            "format": ",.0f"
+          }
         ]
       }
     },
     {
       "mark": {
         "type": "text",
-        "fontSize": 12,
-        "color": "#363640",
-        "dy": -10
+        "fontSize": 11,
+        "dy": -12,
+        "color": "#17212b"
       },
+      "transform": [
+        {
+          "filter": "indexof(['Singapore','China','India','United States','Australia','Britain'], datum.name) >= 0"
+        }
+      ],
       "encoding": {
         "x": {
           "field": "Distance_km",
@@ -107,22 +156,20 @@
           "type": "quantitative"
         },
         "text": {
-          "value": "Singapore",
+          "field": "name",
           "type": "nominal"
         }
-      },
-      "transform": [
-        {
-          "filter": "datum.name === 'Singapore'"
-        }
-      ]
+      }
     },
     {
       "mark": {
         "type": "rule",
-        "color": "#fbbf24",
-        "strokeWidth": 2,
-        "strokeDash": [6, 3]
+        "color": "#8f6f34",
+        "strokeWidth": 1.2,
+        "strokeDash": [
+          6,
+          4
+        ]
       },
       "encoding": {
         "y": {
@@ -134,36 +181,36 @@
     {
       "mark": {
         "type": "text",
-        "color": "#fbbf24",
-        "fontSize": 12,
-        "dy": -10
+        "color": "#8f6f34",
+        "fontSize": 10.5,
+        "align": "right",
+        "dy": -7
       },
       "encoding": {
+        "x": {
+          "datum": 19800,
+          "type": "quantitative"
+        },
         "y": {
           "datum": 11993,
           "type": "quantitative"
         },
         "text": {
-          "value": "Malaysia GDP/Capita"
+          "value": "Malaysia, USD 11,993 per head"
         }
       }
     }
   ],
   "config": {
     "axis": {
-      "labelColor": "#636366",
-      "titleColor": "#636366",
-      "gridColor": "#e5e5ea",
-      "domainColor": "#e5e5ea"
+      "labelColor": "#46525c",
+      "titleColor": "#17212b",
+      "gridColor": "#e7e8e4",
+      "domainColor": "#d4d7d2"
     },
     "legend": {
-      "labelColor": "#636366",
-      "titleColor": "#636366"
-    },
-    "title": {
-      "color": "#a78bfa",
-      "fontSize": 20,
-      "fontWeight": "bold"
+      "labelColor": "#46525c",
+      "titleColor": "#17212b"
     }
   }
 }

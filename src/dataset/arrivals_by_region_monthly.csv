@@ -1,0 +1,379 @@
+date,region,arrivals
+2020-01-01,Australia and New Zealand,58192
+2020-01-01,Eastern Asia,468932
+2020-01-01,Northern Europe,47095
+2020-01-01,Other regions,142151
+2020-01-01,South-eastern Asia,2001683
+2020-01-01,Southern Asia,166295
+2020-01-01,Western Europe,37353
+2020-02-01,Australia and New Zealand,25861
+2020-02-01,Eastern Asia,170450
+2020-02-01,Northern Europe,43151
+2020-02-01,Other regions,94125
+2020-02-01,South-eastern Asia,1495187
+2020-02-01,Southern Asia,128478
+2020-02-01,Western Europe,39021
+2020-03-01,Australia and New Zealand,10720
+2020-03-01,Eastern Asia,51577
+2020-03-01,Northern Europe,18288
+2020-03-01,Other regions,37288
+2020-03-01,South-eastern Asia,873941
+2020-03-01,Southern Asia,54031
+2020-03-01,Western Europe,18649
+2020-04-01,Australia and New Zealand,11
+2020-04-01,Eastern Asia,72
+2020-04-01,Northern Europe,25
+2020-04-01,Other regions,46
+2020-04-01,South-eastern Asia,14788
+2020-04-01,Southern Asia,85
+2020-04-01,Western Europe,50
+2020-05-01,Australia and New Zealand,49
+2020-05-01,Eastern Asia,35
+2020-05-01,Northern Europe,76
+2020-05-01,Other regions,128
+2020-05-01,South-eastern Asia,13875
+2020-05-01,Southern Asia,86
+2020-05-01,Western Europe,29
+2020-06-01,Australia and New Zealand,53
+2020-06-01,Eastern Asia,300
+2020-06-01,Northern Europe,114
+2020-06-01,Other regions,192
+2020-06-01,South-eastern Asia,13412
+2020-06-01,Southern Asia,262
+2020-06-01,Western Europe,63
+2020-07-01,Australia and New Zealand,205
+2020-07-01,Eastern Asia,1260
+2020-07-01,Northern Europe,406
+2020-07-01,Other regions,1148
+2020-07-01,South-eastern Asia,15802
+2020-07-01,Southern Asia,1221
+2020-07-01,Western Europe,287
+2020-08-01,Australia and New Zealand,242
+2020-08-01,Eastern Asia,1485
+2020-08-01,Northern Europe,472
+2020-08-01,Other regions,919
+2020-08-01,South-eastern Asia,17581
+2020-08-01,Southern Asia,1240
+2020-08-01,Western Europe,270
+2020-09-01,Australia and New Zealand,158
+2020-09-01,Eastern Asia,1787
+2020-09-01,Northern Europe,314
+2020-09-01,Other regions,1056
+2020-09-01,South-eastern Asia,18127
+2020-09-01,Southern Asia,932
+2020-09-01,Western Europe,259
+2020-10-01,Australia and New Zealand,130
+2020-10-01,Eastern Asia,2236
+2020-10-01,Northern Europe,309
+2020-10-01,Other regions,974
+2020-10-01,South-eastern Asia,18051
+2020-10-01,Southern Asia,733
+2020-10-01,Western Europe,302
+2020-11-01,Australia and New Zealand,198
+2020-11-01,Eastern Asia,2338
+2020-11-01,Northern Europe,334
+2020-11-01,Other regions,714
+2020-11-01,South-eastern Asia,20393
+2020-11-01,Southern Asia,800
+2020-11-01,Western Europe,187
+2020-12-01,Australia and New Zealand,145
+2020-12-01,Eastern Asia,1824
+2020-12-01,Northern Europe,255
+2020-12-01,Other regions,742
+2020-12-01,South-eastern Asia,25849
+2020-12-01,Southern Asia,925
+2020-12-01,Western Europe,144
+2021-01-01,Australia and New Zealand,180
+2021-01-01,Eastern Asia,1836
+2021-01-01,Northern Europe,359
+2021-01-01,Other regions,1200
+2021-01-01,South-eastern Asia,30663
+2021-01-01,Southern Asia,1279
+2021-01-01,Western Europe,330
+2021-02-01,Australia and New Zealand,102
+2021-02-01,Eastern Asia,1516
+2021-02-01,Northern Europe,337
+2021-02-01,Other regions,1280
+2021-02-01,South-eastern Asia,28269
+2021-02-01,Southern Asia,1610
+2021-02-01,Western Europe,185
+2021-03-01,Australia and New Zealand,105
+2021-03-01,Eastern Asia,2785
+2021-03-01,Northern Europe,348
+2021-03-01,Other regions,1853
+2021-03-01,South-eastern Asia,34513
+2021-03-01,Southern Asia,2548
+2021-03-01,Western Europe,268
+2021-04-01,Australia and New Zealand,139
+2021-04-01,Eastern Asia,2754
+2021-04-01,Northern Europe,336
+2021-04-01,Other regions,1782
+2021-04-01,South-eastern Asia,30045
+2021-04-01,Southern Asia,2526
+2021-04-01,Western Europe,288
+2021-05-01,Australia and New Zealand,86
+2021-05-01,Eastern Asia,2369
+2021-05-01,Northern Europe,350
+2021-05-01,Other regions,1548
+2021-05-01,South-eastern Asia,30369
+2021-05-01,Southern Asia,487
+2021-05-01,Western Europe,217
+2021-06-01,Australia and New Zealand,75
+2021-06-01,Eastern Asia,1385
+2021-06-01,Northern Europe,195
+2021-06-01,Other regions,1043
+2021-06-01,South-eastern Asia,26653
+2021-06-01,Southern Asia,98
+2021-06-01,Western Europe,152
+2021-07-01,Australia and New Zealand,124
+2021-07-01,Eastern Asia,1524
+2021-07-01,Northern Europe,487
+2021-07-01,Other regions,1332
+2021-07-01,South-eastern Asia,27444
+2021-07-01,Southern Asia,130
+2021-07-01,Western Europe,280
+2021-08-01,Australia and New Zealand,168
+2021-08-01,Eastern Asia,1649
+2021-08-01,Northern Europe,812
+2021-08-01,Other regions,1840
+2021-08-01,South-eastern Asia,26234
+2021-08-01,Southern Asia,239
+2021-08-01,Western Europe,703
+2021-09-01,Australia and New Zealand,114
+2021-09-01,Eastern Asia,2207
+2021-09-01,Northern Europe,534
+2021-09-01,Other regions,1908
+2021-09-01,South-eastern Asia,29295
+2021-09-01,Southern Asia,353
+2021-09-01,Western Europe,587
+2021-10-01,Australia and New Zealand,144
+2021-10-01,Eastern Asia,2918
+2021-10-01,Northern Europe,495
+2021-10-01,Other regions,2318
+2021-10-01,South-eastern Asia,30511
+2021-10-01,Southern Asia,1648
+2021-10-01,Western Europe,506
+2021-11-01,Australia and New Zealand,243
+2021-11-01,Eastern Asia,2961
+2021-11-01,Northern Europe,604
+2021-11-01,Other regions,2435
+2021-11-01,South-eastern Asia,30941
+2021-11-01,Southern Asia,4597
+2021-11-01,Western Europe,524
+2021-12-01,Australia and New Zealand,725
+2021-12-01,Eastern Asia,5171
+2021-12-01,Northern Europe,1725
+2021-12-01,Other regions,4075
+2021-12-01,South-eastern Asia,48115
+2021-12-01,Southern Asia,16204
+2021-12-01,Western Europe,1096
+2022-01-01,Australia and New Zealand,1129
+2022-01-01,Eastern Asia,4911
+2022-01-01,Northern Europe,2275
+2022-01-01,Other regions,5939
+2022-01-01,South-eastern Asia,43511
+2022-01-01,Southern Asia,17074
+2022-01-01,Western Europe,1651
+2022-02-01,Australia and New Zealand,649
+2022-02-01,Eastern Asia,5504
+2022-02-01,Northern Europe,1263
+2022-02-01,Other regions,4541
+2022-02-01,South-eastern Asia,40137
+2022-02-01,Southern Asia,15492
+2022-02-01,Western Europe,1138
+2022-03-01,Australia and New Zealand,946
+2022-03-01,Eastern Asia,5926
+2022-03-01,Northern Europe,1774
+2022-03-01,Other regions,5815
+2022-03-01,South-eastern Asia,58049
+2022-03-01,Southern Asia,18220
+2022-03-01,Western Europe,1665
+2022-04-01,Australia and New Zealand,7917
+2022-04-01,Eastern Asia,22555
+2022-04-01,Northern Europe,10689
+2022-04-01,Other regions,18869
+2022-04-01,South-eastern Asia,500086
+2022-04-01,Southern Asia,35633
+2022-04-01,Western Europe,8764
+2022-05-01,Australia and New Zealand,10598
+2022-05-01,Eastern Asia,38743
+2022-05-01,Northern Europe,14065
+2022-05-01,Other regions,33769
+2022-05-01,South-eastern Asia,861133
+2022-05-01,Southern Asia,65103
+2022-05-01,Western Europe,13418
+2022-06-01,Australia and New Zealand,14857
+2022-06-01,Eastern Asia,49174
+2022-06-01,Northern Europe,16193
+2022-06-01,Other regions,40578
+2022-06-01,South-eastern Asia,1166296
+2022-06-01,Southern Asia,87060
+2022-06-01,Western Europe,14593
+2022-07-01,Australia and New Zealand,21157
+2022-07-01,Eastern Asia,76077
+2022-07-01,Northern Europe,25555
+2022-07-01,Other regions,60405
+2022-07-01,South-eastern Asia,1379367
+2022-07-01,Southern Asia,108922
+2022-07-01,Western Europe,27980
+2022-08-01,Australia and New Zealand,19072
+2022-08-01,Eastern Asia,82988
+2022-08-01,Northern Europe,28051
+2022-08-01,Other regions,69280
+2022-08-01,South-eastern Asia,1447801
+2022-08-01,Southern Asia,127302
+2022-08-01,Western Europe,33449
+2022-09-01,Australia and New Zealand,24354
+2022-09-01,Eastern Asia,83536
+2022-09-01,Northern Europe,22600
+2022-09-01,Other regions,53942
+2022-09-01,South-eastern Asia,1555891
+2022-09-01,Southern Asia,135008
+2022-09-01,Western Europe,24364
+2022-10-01,Australia and New Zealand,27256
+2022-10-01,Eastern Asia,90901
+2022-10-01,Northern Europe,29920
+2022-10-01,Other regions,65684
+2022-10-01,South-eastern Asia,1643544
+2022-10-01,Southern Asia,137824
+2022-10-01,Western Europe,26689
+2022-11-01,Australia and New Zealand,28710
+2022-11-01,Eastern Asia,93385
+2022-11-01,Northern Europe,26742
+2022-11-01,Other regions,70387
+2022-11-01,South-eastern Asia,1660177
+2022-11-01,Southern Asia,144737
+2022-11-01,Western Europe,23753
+2022-12-01,Australia and New Zealand,44650
+2022-12-01,Eastern Asia,118750
+2022-12-01,Northern Europe,29080
+2022-12-01,Other regions,74329
+2022-12-01,South-eastern Asia,1957617
+2022-12-01,Southern Asia,148879
+2022-12-01,Western Europe,26656
+2023-01-01,Australia and New Zealand,47976
+2023-01-01,Eastern Asia,157694
+2023-01-01,Northern Europe,34069
+2023-01-01,Other regions,87682
+2023-01-01,South-eastern Asia,1729587
+2023-01-01,Southern Asia,146028
+2023-01-01,Western Europe,31294
+2023-02-01,Australia and New Zealand,26351
+2023-02-01,Eastern Asia,154159
+2023-02-01,Northern Europe,33735
+2023-02-01,Other regions,81593
+2023-02-01,South-eastern Asia,1565362
+2023-02-01,Southern Asia,150588
+2023-02-01,Western Europe,34907
+2023-03-01,Australia and New Zealand,29840
+2023-03-01,Eastern Asia,183570
+2023-03-01,Northern Europe,36704
+2023-03-01,Other regions,88653
+2023-03-01,South-eastern Asia,1844466
+2023-03-01,Southern Asia,169334
+2023-03-01,Western Europe,34948
+2023-04-01,Australia and New Zealand,37717
+2023-04-01,Eastern Asia,200617
+2023-04-01,Northern Europe,36016
+2023-04-01,Other regions,77232
+2023-04-01,South-eastern Asia,1744780
+2023-04-01,Southern Asia,153380
+2023-04-01,Western Europe,32050
+2023-05-01,Australia and New Zealand,29329
+2023-05-01,Eastern Asia,213499
+2023-05-01,Northern Europe,28551
+2023-05-01,Other regions,77496
+2023-05-01,South-eastern Asia,1855726
+2023-05-01,Southern Asia,178906
+2023-05-01,Western Europe,32174
+2023-06-01,Australia and New Zealand,29678
+2023-06-01,Eastern Asia,178859
+2023-06-01,Northern Europe,24817
+2023-06-01,Other regions,71824
+2023-06-01,South-eastern Asia,1915180
+2023-06-01,Southern Asia,155934
+2023-06-01,Western Europe,22787
+2023-07-01,Australia and New Zealand,44912
+2023-07-01,Eastern Asia,328660
+2023-07-01,Northern Europe,42392
+2023-07-01,Other regions,118368
+2023-07-01,South-eastern Asia,2063024
+2023-07-01,Southern Asia,179727
+2023-07-01,Western Europe,52152
+2023-08-01,Australia and New Zealand,32906
+2023-08-01,Eastern Asia,320183
+2023-08-01,Northern Europe,39680
+2023-08-01,Other regions,126174
+2023-08-01,South-eastern Asia,1936410
+2023-08-01,Southern Asia,195967
+2023-08-01,Western Europe,49422
+2023-09-01,Australia and New Zealand,44119
+2023-09-01,Eastern Asia,259242
+2023-09-01,Northern Europe,30280
+2023-09-01,Other regions,92880
+2023-09-01,South-eastern Asia,2065560
+2023-09-01,Southern Asia,192090
+2023-09-01,Western Europe,33727
+2023-10-01,Australia and New Zealand,37890
+2023-10-01,Eastern Asia,242767
+2023-10-01,Northern Europe,34754
+2023-10-01,Other regions,90498
+2023-10-01,South-eastern Asia,2059611
+2023-10-01,Southern Asia,157209
+2023-10-01,Western Europe,32976
+2023-11-01,Australia and New Zealand,40206
+2023-11-01,Eastern Asia,232887
+2023-11-01,Northern Europe,35523
+2023-11-01,Other regions,101291
+2023-11-01,South-eastern Asia,2077817
+2023-11-01,Southern Asia,141415
+2023-11-01,Western Europe,33389
+2023-12-01,Australia and New Zealand,61430
+2023-12-01,Eastern Asia,289854
+2023-12-01,Northern Europe,45799
+2023-12-01,Other regions,115795
+2023-12-01,South-eastern Asia,2431101
+2023-12-01,Southern Asia,193797
+2023-12-01,Western Europe,39659
+2024-01-01,Australia and New Zealand,56472
+2024-01-01,Eastern Asia,387077
+2024-01-01,Northern Europe,49590
+2024-01-01,Other regions,125168
+2024-01-01,South-eastern Asia,1742716
+2024-01-01,Southern Asia,170395
+2024-01-01,Western Europe,41908
+2024-02-01,Australia and New Zealand,33967
+2024-02-01,Eastern Asia,461963
+2024-02-01,Northern Europe,53808
+2024-02-01,Other regions,114426
+2024-02-01,South-eastern Asia,1921013
+2024-02-01,Southern Asia,151849
+2024-02-01,Western Europe,55188
+2024-03-01,Australia and New Zealand,38387
+2024-03-01,Eastern Asia,371214
+2024-03-01,Northern Europe,56973
+2024-03-01,Other regions,109164
+2024-03-01,South-eastern Asia,2458653
+2024-03-01,Southern Asia,171680
+2024-03-01,Western Europe,47125
+2024-04-01,Australia and New Zealand,37198
+2024-04-01,Eastern Asia,319247
+2024-04-01,Northern Europe,42684
+2024-04-01,Other regions,96915
+2024-04-01,South-eastern Asia,2221906
+2024-04-01,Southern Asia,174030
+2024-04-01,Western Europe,42207
+2024-05-01,Australia and New Zealand,30694
+2024-05-01,Eastern Asia,360569
+2024-05-01,Northern Europe,34280
+2024-05-01,Other regions,91596
+2024-05-01,South-eastern Asia,2358747
+2024-05-01,Southern Asia,284479
+2024-05-01,Western Europe,38428
+2024-06-01,Australia and New Zealand,43792
+2024-06-01,Eastern Asia,422584
+2024-06-01,Northern Europe,36529
+2024-06-01,Other regions,114601
+2024-06-01,South-eastern Asia,2662677
+2024-06-01,Southern Asia,205259
+2024-06-01,Western Europe,33914

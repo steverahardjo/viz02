@@ -8,7 +8,10 @@
   "params": [
     {
       "name": "yearRange",
-      "value": [2019, 2023],
+      "value": [
+        2019,
+        2023
+      ],
       "bind": {
         "input": "range",
         "min": 2019,
@@ -27,7 +30,11 @@
     "column": {
       "field": "Year",
       "type": "ordinal",
-      "title": "Year"
+      "title": null,
+      "header": {
+        "labels": false,
+        "title": null
+      }
     }
   },
   "spec": {
@@ -39,8 +46,8 @@
           "type": "text",
           "align": "center",
           "baseline": "middle",
-          "fontSize": 16,
-          "color": "#636366"
+          "fontSize": 15,
+          "color": "#17212b"
         },
         "encoding": {
           "text": {
@@ -58,7 +65,12 @@
         "params": [
           {
             "name": "all",
-            "select": { "type": "point", "fields": ["Component"] },
+            "select": {
+              "type": "point",
+              "fields": [
+                "Component"
+              ]
+            },
             "bind": "legend"
           }
         ],
@@ -69,17 +81,39 @@
             "stack": true
           },
           "opacity": {
-            "condition": { "param": "all", "value": 1 },
+            "condition": {
+              "param": "all",
+              "value": 1
+            },
             "value": 0.1
           },
           "color": {
             "field": "Component",
             "type": "nominal",
             "scale": {
+              "domain": [
+                "Shopping",
+                "Accommodation",
+                "F&B",
+                "Local Transport",
+                "Medical",
+                "Organized Tour",
+                "Entertainment",
+                "Domestic Airfare",
+                "Fuel",
+                "Sports"
+              ],
               "range": [
-                "#7c3aed", "#0891b2",
-                "#d97706", "#e11d48",
-                "#059669", "#6366f1", "#db2777", "#71717a", "#94a3b8"
+                "#a8843f",
+                "#1f5673",
+                "#4f7a5a",
+                "#2b6e73",
+                "#a3463c",
+                "#6d5f8c",
+                "#8a7ea6",
+                "#8f9aa3",
+                "#cbb489",
+                "#b9b6a8"
               ]
             },
             "legend": {
@@ -116,17 +150,17 @@
     "axis": {
       "labelFontSize": 12,
       "titleFontSize": 14,
-      "labelColor": "#636366",
-      "titleColor": "#636366",
-      "gridColor": "#e5e5ea",
-      "domainColor": "#e5e5ea"
+      "labelColor": "#5a6570",
+      "titleColor": "#5a6570",
+      "gridColor": "#e6e7e4",
+      "domainColor": "#e6e7e4"
     },
     "legend": {
-      "labelColor": "#636366",
-      "titleColor": "#636366"
+      "labelColor": "#5a6570",
+      "titleColor": "#5a6570"
     },
     "title": {
-      "color": "#7c3aed",
+      "color": "#4a6580",
       "fontSize": 20,
       "align": "center"
     }

@@ -4,442 +4,1946 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foreign Arrivals to Malaysia (2020–2024)</title>
+    <title>The Arrival Ledger — Foreign Arrivals to Malaysia, 2020–2024</title>
+    <meta name="description"
+        content="87,642 monthly records of foreign arrivals to Malaysia, January 2020 to June 2024. A data story about a border, a workforce, and two years of silence.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"
+        rel="stylesheet">
 
     <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.1.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.17.0"></script>
 
-    <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.3/build/pure-min.css"
-        integrity="sha384-cg6SkqEOCV1NbJoCu11+bm0NvBRc8IYLRGXkmNrqUBfTjmMYwNKPWBTIKyw9mHNJ" crossorigin="anonymous">
-
     <style>
         :root {
-            --bg-page: #f2f2f7;
-            --bg-surface: #ffffff;
-            --bg-card: #fafafa;
-            --bg-text: #f8f8fc;
-            --border: #e5e5ea;
-            --text-primary: #1c1c1e;
-            --text-secondary: #636366;
-            --text-muted: #8e8e93;
-            --accent-purple: #7c3aed;
-            --accent-cyan: #0891b2;
-            --accent-gold: #d97706;
-            --accent-rose: #e11d48;
-            --accent-green: #059669;
-            --highlight-bg: rgba(124, 58, 237, 0.1);
-            --highlight-border: rgba(124, 58, 237, 0.22);
-            --radius: 8px;
-            --gap: 20px;
+            --paper: #f3f3ef;
+            --figure: #ffffff;
+            --ink: #17212b;
+            --ink-soft: #46525c;
+            --ink-faint: #79838c;
+            --rule: #d6d9d4;
+            --rule-soft: #e4e6e1;
+            --stamp: #a3463c;
+            --gold: #8f6f34;
+            --steel: #1f5673;
+            --teal: #2b6e73;
+            --brass: #a8843f;
+            --measure: 34rem;
+            --gutter: clamp(1.25rem, 4vw, 3rem);
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Newsreader", Georgia, "Times New Roman", serif;
+            font-size: 18px;
+            font-optical-sizing: auto;
+            line-height: 1.66;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* ── scroll progress ───────────────────────────────── */
+        .progress {
+            position: fixed;
+            inset: 0 0 auto 0;
+            height: 2px;
+            background: var(--stamp);
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+            z-index: 60;
+        }
+
+        /* ── masthead ──────────────────────────────────────── */
+        .masthead {
+            background: var(--ink);
+            color: #f1f2ee;
+            padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+        }
+
+        .masthead-inner,
+        .layout,
+        .page-footer-inner {
+            width: min(100% - 2 * var(--gutter), 1080px);
+            margin-inline: auto;
+        }
+
+        .masthead-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            align-items: baseline;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(238, 240, 233, 0.22);
+            padding-bottom: 0.9rem;
+            margin-bottom: clamp(2rem, 5vw, 3.5rem);
+            font-size: 0.82rem;
+            letter-spacing: 0.01em;
+        }
+
+        .masthead-bar .mark {
+            font-family: "Bodoni Moda", serif;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .masthead-bar .meta {
+            color: rgba(238, 240, 233, 0.62);
+        }
+
+        /* ── reading mode: reader / slides ─────────────────── */
+        .mode-dock {
+            position: fixed;
+            top: 0.9rem;
+            right: var(--gutter);
+            z-index: 70;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .mode-switch {
+            display: flex;
+            border: 1px solid var(--rule);
+            background: var(--paper);
+            box-shadow: 0 2px 12px rgba(23, 33, 43, 0.12);
+        }
+
+        .mode-switch button {
+            font: inherit;
+            font-size: 0.72rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            background: none;
+            border: 0;
+            padding: 0.45rem 0.8rem;
+            cursor: pointer;
+            transition: background 140ms ease, color 140ms ease;
+        }
+
+        .mode-switch button + button {
+            border-left: 1px solid var(--rule);
+        }
+
+        .mode-switch button:hover {
+            color: var(--ink);
+            background: var(--rule-soft);
+        }
+
+        .mode-switch button[aria-pressed="true"] {
+            background: var(--ink);
+            color: #f1f2ee;
+        }
+
+        .mode-hint {
+            font-size: 0.66rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+
+        html.present .mode-hint {
+            color: rgba(238, 240, 233, 0.55);
+        }
+
+        .masthead-bar {
+            padding-right: 8.5rem;
+        }
+
+        @media (max-width: 46rem) {
+            .mode-hint {
+                display: none;
+            }
+
+            .mode-switch button {
+                font-size: 0.68rem;
+                padding: 0.42rem 0.6rem;
+            }
+
+            .masthead-bar {
+                padding-right: 7rem;
+            }
+        }
+
+        /* ── slideshow mode ────────────────────────────────── */
+        .deck-controls {
+            display: none;
+        }
+
+        html.present {
+            scroll-snap-type: y proximity;
+        }
+
+        html.present .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 1.1rem;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.1rem;
+            padding: 0.25rem 0.35rem;
+            background: var(--ink);
+            color: #f1f2ee;
+            z-index: 55;
+            box-shadow: 0 8px 26px rgba(22, 33, 28, 0.24);
+        }
+
+        .deck-controls button {
+            font: inherit;
+            font-size: 1.15rem;
+            line-height: 1;
+            color: #f1f2ee;
+            background: none;
+            border: 0;
+            padding: 0.3rem 0.6rem;
+            cursor: pointer;
+        }
+
+        .deck-controls button:hover {
+            background: rgba(238, 240, 233, 0.14);
+        }
+
+        .deck-controls button:disabled {
+            opacity: 0.28;
+            cursor: default;
+        }
+
+        .deck-count {
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+            color: rgba(238, 240, 233, 0.68);
+            padding: 0 0.4rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .deck-hint {
+            font-size: 0.64rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(238, 240, 233, 0.42);
+            padding: 0 0.55rem 0 0.2rem;
+            border-left: 1px solid rgba(238, 240, 233, 0.18);
+        }
+
+        html.present .masthead,
+        html.present .chapter,
+        html.present .page-footer {
+            scroll-snap-align: start;
+        }
+
+        html.present .masthead {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        html.present .layout {
+            grid-template-columns: minmax(0, 1fr);
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        html.present .rail {
+            display: none;
+        }
+
+        html.present .column {
+            width: 100%;
+            max-width: 58rem;
+            margin-inline: auto;
+        }
+
+        html.present .chapter {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-block: clamp(2.5rem, 7vh, 4.5rem) 5.5rem;
+        }
+
+        html.present .chapter:first-child {
+            padding-top: clamp(2.5rem, 7vh, 4.5rem);
+        }
+
+        html.present .page-footer {
+            min-height: 60svh;
+            display: flex;
+            align-items: center;
+        }
+
+        html.present .page-footer-inner {
+            width: min(100% - 2 * var(--gutter), 58rem);
+        }
+
+        /* condense type and figures so a section fits a projector screen */
+        html.present .masthead {
+            padding-block: clamp(1.2rem, 3vh, 2rem) clamp(1.6rem, 4vh, 2.6rem);
+        }
+
+        html.present .masthead-bar {
+            margin-bottom: clamp(1.1rem, 3vh, 1.8rem);
+            padding-bottom: 0.7rem;
+        }
+
+        html.present h1 {
+            font-size: clamp(2.1rem, 4.1vw, 3.45rem);
+            max-width: 20ch;
+            margin-bottom: 0.9rem;
+        }
+
+        html.present .dek {
+            font-size: 1.02rem;
+            max-width: 52ch;
+        }
+
+        html.present .ledger {
+            margin-top: clamp(1.2rem, 3vh, 2rem);
+        }
+
+        html.present .ledger-annot {
+            height: 2.5rem;
+        }
+
+        html.present .ledger-stats {
+            margin-top: 1.2rem;
+        }
+
+        html.present .ledger-stats div {
+            padding-top: 0.7rem;
+        }
+
+        html.present h2 {
+            font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+            margin-bottom: 0.65rem;
+        }
+
+        html.present .lede {
+            font-size: 1rem;
+            line-height: 1.55;
+            margin-bottom: 1.1rem;
+        }
+
+        html.present .prose {
+            font-size: 0.96rem;
+            line-height: 1.6;
+        }
+
+        html.present .chapter {
+            padding-block: clamp(1.4rem, 4vh, 2.4rem) 4.5rem;
+        }
+
+        html.present .chapter:first-child {
+            padding-top: clamp(1.4rem, 4vh, 2.4rem);
+        }
+
+        html.present figure {
+            margin-top: 1.1rem;
+        }
+
+        html.present .chart {
+            padding: 0.7rem;
+        }
+
+        html.present .chart svg {
+            max-height: 52svh;
+            width: auto;
+            max-width: 100%;
+        }
+
+        html.present figcaption {
+            font-size: 0.78rem;
+        }
+
+        html.present .keys {
+            margin-top: 1.1rem;
+            padding-top: 0.8rem;
+        }
+
+        html.present .keys dt {
+            font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+        }
+
+        html.present .reading {
+            font-size: 0.88rem;
+        }
+
+        h1 {
+            font-family: "Bodoni Moda", "Didot", serif;
+            font-weight: 400;
+            font-size: clamp(2.6rem, 7vw, 5.1rem);
+            line-height: 1.02;
+            letter-spacing: -0.018em;
+            margin: 0 0 1.5rem;
+            max-width: 17ch;
+            text-wrap: balance;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: #cbb489;
+        }
+
+        .dek {
+            font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+            line-height: 1.55;
+            color: rgba(238, 240, 233, 0.76);
+            max-width: 49ch;
+            margin: 0;
+        }
+
+        /* ── hero ledger strip ─────────────────────────────── */
+        .ledger {
+            margin-top: clamp(2.5rem, 6vw, 4rem);
+            position: relative;
+        }
+
+        .ledger-annot {
+            position: relative;
+            height: 3.4rem;
+        }
+
+        .annot {
+            position: absolute;
+            bottom: 0;
+            transform: translateX(0.35rem);
+            font-size: 0.75rem;
+            line-height: 1.35;
+            color: rgba(238, 240, 233, 0.72);
+            border-left: 1px solid var(--stamp);
+            padding-left: 0.55rem;
+            white-space: nowrap;
+        }
+
+        .annot b {
+            display: block;
+            font-weight: 500;
+            color: #f1f2ee;
+            font-size: 0.79rem;
+        }
+
+        .spark {
+            position: relative;
+            touch-action: pan-y;
+        }
+
+        .spark svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .spark .bar {
+            transform-box: fill-box;
+            transform-origin: bottom;
+            animation: grow 520ms cubic-bezier(.22, .61, .36, 1) both;
+        }
+
+        @keyframes grow {
+            from {
+                transform: scaleY(0.02);
+            }
+
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        .ledger-axis {
+            position: relative;
+            height: 1.4rem;
+            margin-top: 0.5rem;
+            border-top: 1px solid rgba(238, 240, 233, 0.22);
+        }
+
+        .ledger-axis span {
+            position: absolute;
+            top: 0.3rem;
+            font-size: 0.72rem;
+            color: rgba(238, 240, 233, 0.55);
+            transform: translateX(-50%);
+        }
+
+        .ledger-axis span:first-child {
+            transform: none;
+        }
+
+        .ledger-key {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.6rem;
+            margin-top: 0.9rem;
+            font-size: 0.79rem;
+            color: rgba(238, 240, 233, 0.62);
+        }
+
+        .ledger-key i {
+            display: inline-block;
+            width: 0.62rem;
+            height: 0.62rem;
+            margin-right: 0.4rem;
+            vertical-align: baseline;
+        }
+
+        .tip {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+            background: #f1f2ee;
+            color: var(--ink);
+            font-size: 0.78rem;
+            line-height: 1.35;
+            padding: 0.35rem 0.55rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 120ms ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .tip.on {
+            opacity: 1;
+        }
+
+        .tip b {
+            font-weight: 500;
+        }
+
+        /* ── hero figures ──────────────────────────────────── */
+        .ledger-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+            gap: 1px;
+            background: rgba(238, 240, 233, 0.18);
+            border-top: 1px solid rgba(238, 240, 233, 0.18);
+            margin-top: clamp(2rem, 5vw, 3rem);
+        }
+
+        .ledger-stats div {
+            background: var(--ink);
+            padding: 1.1rem 0 0.2rem;
+        }
+
+        .ledger-stats .num {
+            font-family: "Newsreader", Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+            line-height: 1.05;
+            letter-spacing: 0;
+            font-variant-numeric: lining-nums tabular-nums;
+            display: block;
+        }
+
+        .ledger-stats .cap {
+            display: block;
+            margin-top: 0.4rem;
+            font-size: 0.79rem;
+            line-height: 1.4;
+            color: rgba(238, 240, 233, 0.6);
+            max-width: 22ch;
+        }
+
+        /* ── body layout ───────────────────────────────────── */
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0 clamp(1.5rem, 4vw, 3.5rem);
+            padding-block: clamp(3rem, 7vw, 5rem) 2rem;
+        }
+
+        @media (min-width: 62rem) {
+            .layout {
+                grid-template-columns: 8.5rem minmax(0, 1fr);
+            }
+        }
+
+        .rail {
+            display: none;
+        }
+
+        @media (min-width: 62rem) {
+            .rail {
+                display: block;
+                position: sticky;
+                top: 2rem;
+                align-self: start;
+                font-size: 0.8rem;
+                line-height: 1.4;
+            }
+        }
+
+        .rail ol {
+            list-style: none;
             margin: 0;
             padding: 0;
         }
 
-        body {
-            background: var(--bg-page);
-            color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            padding: 40px 20px;
+        .rail a {
+            display: block;
+            padding: 0.42rem 0 0.42rem 0.85rem;
+            border-left: 1px solid var(--rule);
+            color: var(--ink-faint);
+            text-decoration: none;
+            transition: color 140ms ease, border-color 140ms ease;
         }
 
-        .page-header {
-            text-align: center;
-            padding: 32px 20px 48px;
-            max-width: 900px;
-            margin: 0 auto;
+        .rail a:hover,
+        .rail a:focus-visible {
+            color: var(--ink);
+            border-left-color: var(--ink-soft);
         }
 
-        .page-header h1 {
-            font-size: clamp(24px, 4vw, 40px);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
+        .rail a.active {
+            color: var(--ink);
+            border-left: 2px solid var(--stamp);
+            padding-left: calc(0.85rem - 1px);
         }
 
-        .page-header .subtitle {
-            font-size: 15px;
-            color: var(--text-secondary);
-            font-weight: 400;
+        .rail .n {
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            margin-right: 0.32rem;
+        }
+
+        .column {
+            min-width: 0;
+        }
+
+        /* ── chapter ───────────────────────────────────────── */
+        .chapter {
+            padding-block: clamp(2rem, 5vw, 3.5rem);
+            border-top: 1px solid var(--rule);
+        }
+
+        .chapter:first-child {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .kicker {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            font-size: 0.83rem;
+            color: var(--ink-faint);
+            margin-bottom: 1.1rem;
+            font-variant-numeric: lining-nums;
+        }
+
+        .kicker .n {
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 1.02rem;
+            color: var(--stamp);
+        }
+
+        .kicker .label {
             letter-spacing: 0.01em;
         }
 
-        .accent-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin: 0 6px;
-            vertical-align: middle;
-            position: relative;
-            top: -1px;
-        }
-        .accent-dot.purple { background: var(--accent-purple); }
-        .accent-dot.cyan { background: var(--accent-cyan); }
-        .accent-dot.gold { background: var(--accent-gold); }
-
-        .main-grid {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--gap);
+        .kicker .rule {
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
         }
 
-        .section {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            width: 100%;
+        h2 {
+            font-family: "Bodoni Moda", "Didot", serif;
+            font-weight: 400;
+            font-size: clamp(1.75rem, 3.6vw, 2.7rem);
+            line-height: 1.12;
+            letter-spacing: -0.014em;
+            margin: 0 0 1rem;
+            max-width: 22ch;
+            text-wrap: balance;
         }
 
-        .section.split {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 20px;
-            align-items: start;
+        .lede {
+            font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+            line-height: 1.6;
+            color: var(--ink-soft);
+            max-width: 44ch;
+            margin: 0 0 1.9rem;
         }
 
-        .chart-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 0;
-            overflow: hidden;
+        .prose {
+            max-width: var(--measure);
         }
 
-        .chart-stack {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--gap);
-            min-width: 0;
+        .prose p {
+            margin: 0 0 1.1rem;
         }
 
-        .text-card {
-            background: var(--bg-text);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 18px 22px;
-            font-size: 14px;
-            color: var(--text-secondary);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            min-width: 0;
-            width: 100%;
-            text-align: center;
+        .prose p:last-child {
+            margin-bottom: 0;
         }
 
-        .text-card h3 {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-primary);
-            letter-spacing: -0.01em;
-            margin: 0;
-            text-align: center;
-        }
-
-        .text-card p {
-            margin: 0;
-            line-height: 1.65;
-            text-align: center;
-        }
-
-        .text-card .note {
-            font-size: 12px;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
-            padding-top: 12px;
-            margin-top: 4px;
-            text-align: center;
-        }
-
-        .text-card .highlight {
-            background: var(--highlight-bg);
-            border: 1px solid var(--highlight-border);
-            border-radius: 4px;
-            padding: 1px 6px;
-            color: var(--accent-purple);
+        .prose strong {
             font-weight: 500;
+        }
+
+        .prose .lit {
+            background: linear-gradient(transparent 62%, rgba(180, 53, 42, 0.16) 62%);
+            padding-bottom: 1px;
+        }
+
+        .reading {
+            margin: 1.6rem 0 0;
+            padding-left: 1rem;
+            border-left: 2px solid var(--gold);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--ink-soft);
+            max-width: var(--measure);
+        }
+
+        .reading b {
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        /* ── figures ───────────────────────────────────────── */
+        figure {
+            margin: 1.9rem 0 0;
+        }
+
+        .chart {
+            background: var(--figure);
+            border: 1px solid var(--rule);
+            padding: clamp(0.75rem, 2vw, 1.4rem);
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chart > div {
+            min-width: 0;
+        }
+
+        .chart svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* native Vega controls, restyled to belong to the page */
+        .vega-bindings {
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+            padding: 0.85rem 0.2rem 0.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.4rem;
+            border-top: 1px solid var(--rule-soft);
+            margin-top: 0.6rem;
+        }
+
+        .vega-bind {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
             white-space: nowrap;
         }
 
-        .text-card .stat {
-            font-size: 1.35em;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.01em;
+        .vega-bind-name {
+            color: var(--ink-faint);
         }
 
-        .footer-citations {
-            max-width: 1300px;
-            margin: var(--gap) auto 0;
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px 24px;
-            font-size: 12px;
-            color: var(--text-muted);
-            text-align: center;
-            line-height: 1.8;
+        .vega-bindings select,
+        .vega-bindings input[type="text"] {
+            font-family: inherit;
+            font-size: 0.82rem;
+            color: var(--ink);
+            background: var(--figure);
+            border: 1px solid var(--rule);
+            border-radius: 0;
+            padding: 0.16rem 0.3rem;
+            max-width: 12rem;
         }
 
-        .footer-citations a {
-            color: var(--accent-purple);
-            text-decoration: none;
+        .vega-bindings input[type="range"] {
+            accent-color: var(--stamp);
+            width: 9rem;
         }
-        .footer-citations a:hover { text-decoration: underline; }
 
-        @media (max-width: 900px) {
-            .section.split { grid-template-columns: 1fr; }
-            body { padding: 20px 12px; }
-            .section { padding: 16px; }
+        .map-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.15rem 1.1rem;
+            padding: 0.55rem 0.1rem 0.15rem;
+        }
+
+        .map-controls button {
+            font: inherit;
+            font-size: 0.8rem;
+            color: var(--ink-faint);
+            background: none;
+            border: 0;
+            border-bottom: 1px solid transparent;
+            padding: 0.12rem 0;
+            cursor: pointer;
+        }
+
+        .map-controls button:hover {
+            color: var(--ink);
+            border-bottom-color: var(--rule);
+        }
+
+        .map-controls button[aria-pressed="true"] {
+            color: var(--ink);
+            border-bottom-color: var(--stamp);
+        }
+
+        @media (max-width: 46rem) {
+            .chart {
+                justify-content: flex-start;
+            }
+        }
+
+        figcaption {
+            font-size: 0.83rem;
+            line-height: 1.55;
+            color: var(--ink-faint);
+            padding-top: 0.7rem;
+            max-width: 62ch;
+        }
+
+        figcaption b {
+            color: var(--ink-soft);
+            font-weight: 500;
+        }
+
+        figcaption .fig-n {
+            font-family: "Newsreader", Georgia, serif;
+            font-weight: 500;
+            color: var(--ink);
+            margin-right: 0.35rem;
+        }
+
+        /* ── key numbers ───────────────────────────────────── */
+        .keys {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+            gap: 1.2rem 1.5rem;
+            margin: 2rem 0 0;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--rule);
+            max-width: 46rem;
+        }
+
+        .keys dt {
+            font-family: "Newsreader", Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+            line-height: 1.15;
+            letter-spacing: 0;
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+
+        .keys dd {
+            margin: 0.3rem 0 0;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--ink-faint);
+            max-width: 20ch;
+        }
+
+        /* ── milestone bars (chapter 07) ──────────────────── */
+        .milestones {
+            margin: 1.7rem 0 0;
+        }
+
+        .milestones .rows {
+            border-top: 1px solid var(--rule);
+            padding-top: 0.9rem;
+        }
+
+        .milestone {
+            display: grid;
+            grid-template-columns: 3.6rem minmax(0, 1fr) 5.2rem;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.3rem 0;
+        }
+
+        .ms-year {
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-soft);
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+
+        .ms-bar {
+            display: block;
+            position: relative;
+            height: 0.92rem;
+            background: var(--rule-soft);
+        }
+
+        .ms-bar i {
+            position: absolute;
+            inset: 0 auto 0 0;
+            display: block;
+            background: var(--steel);
+        }
+
+        .ms-bar.tone-brass i {
+            background: var(--brass);
+        }
+
+        .ms-bar.tone-rule i {
+            background: #b9b6a8;
+        }
+
+        .ms-val {
+            font-size: 0.82rem;
+            text-align: right;
+            color: var(--ink);
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+
+        .ms-val small {
+            display: block;
+            font-size: 0.66rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-faint);
+        }
+
+        html.present .milestones {
+            margin-top: 1.1rem;
+        }
+
+        /* ── notes / sources ──────────────────────────────── */
+        .notes h2 {
+            max-width: 26ch;
+        }
+
+        .notes ol,
+        .sources ol {
+            max-width: var(--measure);
+            padding-left: 1.2rem;
+            margin: 0 0 1.6rem;
+        }
+
+        .notes li,
+        .sources li {
+            margin-bottom: 0.7rem;
+        }
+
+        .sources {
+            border-top: 1px solid var(--rule);
+            padding-top: 2rem;
+            margin-top: 1rem;
+        }
+
+        .sources h3 {
+            font-family: "Bodoni Moda", serif;
+            font-weight: 400;
+            font-size: 1.15rem;
+            margin: 0 0 1rem;
+        }
+
+        a {
+            color: var(--ink);
+            text-decoration-color: var(--rule);
+            text-underline-offset: 0.18em;
+        }
+
+        a:hover {
+            text-decoration-color: var(--stamp);
+        }
+
+        /* ── footer ────────────────────────────────────────── */
+        .page-footer {
+            background: var(--ink);
+            color: rgba(238, 240, 233, 0.62);
+            padding: 2.5rem 0 3rem;
+            font-size: 0.82rem;
+            line-height: 1.7;
+        }
+
+        .page-footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2.5rem;
+            justify-content: space-between;
+        }
+
+        .page-footer a {
+            color: rgba(238, 240, 233, 0.85);
+            text-decoration-color: rgba(238, 240, 233, 0.3);
+        }
+
+        .page-footer b {
+            font-family: "Bodoni Moda", serif;
+            font-weight: 400;
+            color: #f1f2ee;
+            font-size: 0.95rem;
+        }
+
+        /* ── vega tooltip ──────────────────────────────────── */
+        #vg-tooltip-element {
+            font-family: "Newsreader", Georgia, serif !important;
+            font-size: 12.5px !important;
+            background: var(--ink) !important;
+            color: #f1f2ee !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            padding: 6px 9px !important;
+            box-shadow: 0 6px 20px rgba(22, 33, 28, 0.22) !important;
+        }
+
+        #vg-tooltip-element td {
+            border: 0 !important;
+            padding: 1px 0 1px 6px !important;
+        }
+
+        #vg-tooltip-element td.key {
+            color: rgba(238, 240, 233, 0.6) !important;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--stamp);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spark .bar {
+                animation: none;
+            }
+
+            * {
+                transition: none !important;
+            }
         }
     </style>
 </head>
 
 <body>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-    <header class="page-header">
-        <h1>Foreign Arrivals to Malaysia</h1>
-        <p class="subtitle">
-            <span class="accent-dot purple"></span> January 2020 &mdash; June 2024
-            <span class="accent-dot cyan"></span> 2M+ records
-            <span class="accent-dot gold"></span> Department of Statistics Malaysia
-        </p>
-    </header>
-
-    <div class="main-grid">
-
-        <!-- ── SECTION 1: Flow Map ── -->
-        <section class="section">
-            <div id="map" class="chart-box"></div>
-            <div class="text-card">
-                <h3>Origins: where visitors come from</h3>
-                <p>
-                    Foreign nationals enter Malaysia through various ports across
-                    <span class="highlight">14 states</span>. Use the month dropdown
-                    to scrub through time, and pick a sub-region below to
-                    <strong>zoom the map</strong> onto that part of the world.
-                </p>
-                <p>
-                    <span class="highlight">Singapore</span> dominates entries — the
-                    dense flow lines and heavy bubble at the southern tip of the
-                    Malay Peninsula speak to a porous land border. Daily cross-border
-                    commuters, weekend tourists, and business travellers all funnel
-                    through <strong>Johor</strong>.
-                </p>
-                <div class="note">
-                    Source: arrivals_soe &middot; Bubble = total arrivals &middot;
-                    Purple rules = origin→Malaysia
-                </div>
-            </div>
-        </section>
-
-        <!-- ── SECTION 2: Timeline Streamgraph ── -->
-        <section class="section">
-            <div id="stream" class="chart-box"></div>
-            <div class="text-card">
-                <h3>Rhythm: the pulse of arrivals over time</h3>
-                <p>
-                    The streamgraph reveals the <strong>seasonal heartbeat</strong>
-                    of foreign arrivals. Click legend items to spotlight a single
-                    sub-region — watch how
-                    <span class="highlight">South-eastern Asia</span> dominates the
-                    baseline while <span class="highlight">Eastern Asia</span> surges
-                    around Lunar New Year.
-                </p>
-                <p>
-                    <strong>COVID-19</strong> (March 2020 WHO declaration) cratered
-                    arrivals to near-zero. Recovery began when Malaysia reopened
-                    borders in <strong>April 2022</strong>. A subtle
-                    <span class="highlight">Eastern European uptick</span> follows
-                    the Russo-Ukrainian War outbreak (Feb 2022). Tourism contributes
-                    roughly <span class="stat">0.3% of GDP</span> — these curves
-                    mirror economic impact directly.
-                </p>
-            </div>
-        </section>
-
-        <!-- ── SECTION 3: Sankey ── -->
-        <section class="section">
-            <div class="chart-box" style="padding: 0;">
-                <div id="sankey" style="width: 100%;"></div>
-            </div>
-            <div class="text-card">
-                <h3>Flow: gender split across entry states</h3>
-                <p>
-                    The sankey tracks how <span class="highlight">male</span> and
-                    <span class="highlight">female</span> arrivals distribute across
-                    Malaysia's states. Flow thickness encodes arrival volume — hover
-                    any band or block for exact figures.
-                </p>
-                <p>
-                    <strong>Male arrivals outnumber female in every state</strong>,
-                    but the gap varies. <strong>Johor</strong> and
-                    <strong>Selangor</strong> absorb the largest share of both
-                    genders. States like <strong>Sabah</strong> and
-                    <strong>Sarawak</strong> on Borneo show a narrower ratio,
-                    hinting at more tourism-driven than labour-driven profiles.
-                </p>
-                <p>
-                    This male skew is inseparable from Malaysia's
-                    <span class="highlight">3D sector</span> labour demand.
-                    Officially <span class="stat">3.3M</span> foreign workers are
-                    documented, with undocumented entrants adding roughly
-                    <span class="stat">15%</span> more — predominantly from
-                    <span class="highlight">Indonesia, Bangladesh, and Myanmar</span>.
-                </p>
-            </div>
-        </section>
-
-        <!-- ── SECTION 4: Bubble Chart ── -->
-        <section class="section">
-            <div id="bubble" class="chart-box"></div>
-            <div class="text-card">
-                <h3>Gravity: distance, wealth, and the decision to travel</h3>
-                <p>
-                    Each bubble is a source country. The x-axis shows
-                    <strong>distance from Malaysia</strong>, the y-axis shows
-                    <strong>GDP per capita</strong>, and bubble size represents
-                    <strong>total arrivals</strong>. Use the range sliders to zoom
-                    into a specific distance or income band.
-                </p>
-                <p>
-                    <span class="highlight">Singapore</span> sits at the extreme
-                    near-left: minimal distance, massive arrival volume. At the other
-                    end, <span class="highlight">the USA</span> defies the distance
-                    penalty — its high GDP per capita offsets the 15,000+ km trip.
-                </p>
-                <p>
-                    The dashed gold line marks Malaysia's own GDP per capita
-                    (<strong>$11,993 USD</strong>). Notice how
-                    <span class="highlight">China and India</span> — despite being
-                    below the line — still send large volumes, driven by cultural
-                    proximity and affordable travel costs.
-                </p>
-            </div>
-        </section>
-
-        <!-- ── SECTION 5: Trellis + Bump + Isotype ── -->
-        <section class="section split">
-            <div class="chart-stack">
-                <div id="trellis" class="chart-box"></div>
-                <div id="bump" class="chart-box"></div>
-            </div>
-            <div class="chart-stack">
-                <div id="isotype" class="chart-box" style="flex: 1;"></div>
-                <div class="text-card" style="flex: 0;">
-                    <h3>Spending &amp; Rankings</h3>
-                    <p>
-                        Tourist wallets open widest for
-                        <span class="highlight">shopping and accommodation</span>
-                        — over half of all expenditure. Use the year dropdown to
-                        compare pre-COVID (2019) versus recovery (2022–2023).
-                    </p>
-                    <p>
-                        Malaysia claimed <span class="stat">1st place</span> in
-                        Southeast Asian arrivals from 2020 onward, surpassing
-                        long-time leader Thailand. Use the highlight dropdown to
-                        track any country's trajectory.
-                    </p>
-                    <p>
-                        The Big Mac Index (right) reinforces affordability: at
-                        <strong>$3.42 adjusted</strong>, Malaysia is cheaper than
-                        every top source country except Indonesia and the Philippines.
-                    </p>
-                </div>
-            </div>
-        </section>
-
+    <!-- ══ reading mode switch: always visible ══ -->
+    <div class="mode-dock">
+        <div class="mode-switch" role="group" aria-label="Reading mode">
+            <button type="button" data-mode="reader" aria-pressed="true"
+                title="Long-form reading view">Reader</button>
+            <button type="button" data-mode="slides" aria-pressed="false"
+                title="Slideshow: one section per screen, arrow keys to move, Esc to exit">Slides</button>
+        </div>
+        <span class="mode-hint" aria-hidden="true">P</span>
     </div>
 
-    <footer class="footer-citations">
-        <p>
-            Tourism Malaysia &middot;
-            <a href="https://tourism.gov.my">tourism.gov.my</a> &nbsp;|&nbsp;
-            The Economist Big Mac Index &middot;
-            <a href="https://github.com/TheEconomist/big-mac-data">github.com/TheEconomist/big-mac-data</a> &nbsp;|&nbsp;
-            DistanceFromTo &middot;
-            <a href="https://www.distancefromto.net/distance-from-malaysia-country">distancefromto.net</a> &nbsp;|&nbsp;
-            DOSM Arrivals Data &middot;
-            <a href="https://data.gov.my/data-catalogue/arrivals_soe">data.gov.my</a>
-        </p>
+    <!-- ══ masthead ══ -->
+    <header class="masthead">
+        <div class="masthead-inner">
+            <div class="masthead-bar">
+                <span class="mark">The Arrival Ledger</span>
+                <span class="meta">Department of Statistics Malaysia &middot; January 2020 – June 2024</span>
+            </div>
+
+            <h1>More than half of Malaysia's foreign arrivals enter through <em>one state</em>.</h1>
+            <p class="dek">
+                87,642 monthly records, 219 origin countries, 14 points of entry.
+                Read as tourism, these numbers flatter. Read as movement, they describe
+                a border, a workforce, and two years of silence.
+            </p>
+
+            <div class="ledger" id="ledger">
+                <div class="ledger-annot" aria-hidden="true">
+                    <div class="annot" id="annot-shut"><b>18 Mar 2020</b>Movement Control Order</div>
+                    <div class="annot" id="annot-open"><b>1 Apr 2022</b>Borders reopen</div>
+                </div>
+                <div class="spark" id="spark"></div>
+                <div class="ledger-axis" aria-hidden="true">
+                    <span style="left:0%">2020</span>
+                    <span style="left:22.2%">2021</span>
+                    <span style="left:44.4%">2022</span>
+                    <span style="left:66.7%">2023</span>
+                    <span style="left:88.9%">2024</span>
+                </div>
+                <div class="ledger-key">
+                    <span><i style="background:#a8843f"></i>Months above 500,000 arrivals</span>
+                    <span><i style="background:#a3463c"></i>Months below 500,000</span>
+                    <span>Lowest: May 2020, 14,278 &nbsp;·&nbsp; Highest: June 2024, 3,519,356</span>
+                </div>
+                <div class="tip" id="tip" role="status" aria-live="off"></div>
+            </div>
+
+            <div class="ledger-stats">
+                <div>
+                    <span class="num">70,563,536</span>
+                    <span class="cap">arrivals recorded across 54 months</span>
+                </div>
+                <div>
+                    <span class="num">56.6%</span>
+                    <span class="cap">entered through Johor</span>
+                </div>
+                <div>
+                    <span class="num">470,383</span>
+                    <span class="cap">arrivals in all of 2021</span>
+                </div>
+                <div>
+                    <span class="num">219</span>
+                    <span class="cap">origin countries and territories</span>
+                </div>
+                <div>
+                    <span class="num">37.96M</span>
+                    <span class="cap">arrivals in the full 2024 year &mdash; a record, 8.3% above 2019</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <nav class="rail" aria-label="Chapters">
+            <ol>
+                <li><a href="#corridor"><span class="n">01</span>Corridor</a></li>
+                <li><a href="#silence"><span class="n">02</span>Silence</a></li>
+                <li><a href="#counted"><span class="n">03</span>Who is counted</a></li>
+                <li><a href="#distance"><span class="n">04</span>Distance</a></li>
+                <li><a href="#scoreboard"><span class="n">05</span>Scoreboard</a></li>
+                <li><a href="#wallet"><span class="n">06</span>Wallet</a></li>
+                <li><a href="#record"><span class="n">07</span>The record</a></li>
+                <li><a href="#notes"><span class="n">08</span>Caveats</a></li>
+            </ol>
+        </nav>
+
+        <div class="column">
+
+            <!-- ══ 01 ══ -->
+            <section class="chapter" id="corridor">
+                <div class="kicker">
+                    <span class="n">01</span>
+                    <span class="label">The corridor</span>
+                    <span class="rule"></span>
+                </div>
+                <h2>One state takes more than half the entries</h2>
+                <p class="lede">
+                    Johor recorded 39.9 million foreign arrivals between January 2020 and
+                    June 2024, 56.6% of the national total. Singapore alone accounts for
+                    34.5 million, or 49%. The heaviest threads on the map are within a
+                    day's drive.
+                </p>
+
+                <figure>
+                    <div class="chart" id="map"></div>
+                    <div class="map-controls" role="group" aria-label="Zoom the map">
+                        <button type="button" data-region="all" aria-pressed="true">All regions</button>
+                        <button type="button" data-region="sea" aria-pressed="false">Southeast Asia</button>
+                        <button type="button" data-region="east" aria-pressed="false">East Asia</button>
+                        <button type="button" data-region="south" aria-pressed="false">South Asia</button>
+                        <button type="button" data-region="europe" aria-pressed="false">Europe</button>
+                        <button type="button" data-region="middle" aria-pressed="false">Middle East</button>
+                        <button type="button" data-region="africa" aria-pressed="false">Africa</button>
+                        <button type="button" data-region="americas" aria-pressed="false">Americas</button>
+                        <button type="button" data-region="oceania" aria-pressed="false">Oceania</button>
+                    </div>
+                    <figcaption>
+                        <span class="fig-n">Fig. 1.</span> <b>Origin flows for one month.</b>
+                        June 2024 is the record month; use the month menu to scrub back through
+                        54 months. Bubble colour and size carry arrivals on a log scale. The
+                        purple arcs are drawn unweighted and drop out below 100 arrivals, so read
+                        volume from the bubbles, not the lines. Source: DOSM <i>arrivals_soe</i>.
+                    </figcaption>
+                </figure>
+
+                <div class="prose" style="margin-top:1.9rem">
+                    <p>
+                        The geography is close to mechanical. Singapore, 378 km from Kuala
+                        Lumpur, sends four times as many people as Indonesia, a country of
+                        275 million that is 1,400 km away. Thailand, Brunei and Vietnam follow
+                        the same rule. Distance is not a nuisance variable in this dataset;
+                        it is the main one.
+                    </p>
+                    <p>
+                        The rule breaks for exactly one year. When the Causeway shut in 2021,
+                        Johor's share of national arrivals fell from <span class="lit">55% to
+                        1.8%</span>, and the rest of the country's ports took the remaining
+                        traffic.
+                    </p>
+                </div>
+
+                <dl class="keys">
+                    <div>
+                        <dt>39,918,640</dt>
+                        <dd>arrivals through Johor, all months</dd>
+                    </div>
+                    <div>
+                        <dt>34,496,707</dt>
+                        <dd>arrivals from Singapore</dd>
+                    </div>
+                    <div>
+                        <dt>1.8%</dt>
+                        <dd>Johor's share of arrivals in 2021</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- ══ 02 ══ -->
+            <section class="chapter" id="silence">
+                <div class="kicker">
+                    <span class="n">02</span>
+                    <span class="label">The silence</span>
+                    <span class="rule"></span>
+                </div>
+                <h2>Then the ledger emptied</h2>
+                <p class="lede">
+                    February 2020: two million arrivals. April: 15,077. May: 14,278. The
+                    country went from two million people a month to the population of a
+                    small town, and stayed under 100,000 for two years.
+                </p>
+
+                <figure>
+                    <div class="chart" id="stream"></div>
+                    <figcaption>
+                        <span class="fig-n">Fig. 2.</span> <b>Arrivals by sub-region, monthly.</b>
+                        Click a sub-region in the legend to isolate it; the red rules mark the
+                        day the country closed and the day it reopened. The vertical axis counts
+                        arrivals per month. South-eastern Asia holds three quarters of the volume,
+                        so the smaller regions are best seen by isolating them.
+                        Source: DOSM <i>arrivals_soe</i>.
+                    </figcaption>
+                </figure>
+
+                <div class="prose" style="margin-top:1.9rem">
+                    <p>
+                        The recovery is the steepest part of the curve. Malaysia reopened its
+                        borders on 1 April 2022: arrivals went from 92,395 in March to
+                        604,513 in April, then 1.04 million in May. Through 2023 the figure
+                        doubled again, to 30.5 million.
+                    </p>
+                    <p>
+                        Scale is what makes the shut years hard to picture. All of 2021,
+                        470,383 arrivals, is now roughly <span class="lit">four days of
+                        traffic</span>. June 2024 alone recorded 3.52 million.
+                    </p>
+                </div>
+
+                <dl class="keys">
+                    <div>
+                        <dt>14,278</dt>
+                        <dd>arrivals in May 2020, the lowest month</dd>
+                    </div>
+                    <div>
+                        <dt>246&times;</dt>
+                        <dd>gap between the highest and lowest month</dd>
+                    </div>
+                    <div>
+                        <dt>6.5&times;</dt>
+                        <dd>rise in the first month after reopening</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- ══ 03 ══ -->
+            <section class="chapter" id="counted">
+                <div class="kicker">
+                    <span class="n">03</span>
+                    <span class="label">Who is counted</span>
+                    <span class="rule"></span>
+                </div>
+                <h2>The visitor ledger counts people who came to work</h2>
+                <p class="lede">
+                    56.2% of arrivals are recorded as male. The share runs to 62.9% in
+                    Perlis and 61.1% in Kedah, then inverts in Sabah (45.9%) and Penang
+                    (46.7%), where women outnumber men. Holiday travel rarely produces that
+                    pattern. Cross-border labour does.
+                </p>
+
+                <figure>
+                    <div class="chart" id="sankey"></div>
+                    <figcaption>
+                        <span class="fig-n">Fig. 3.</span> <b>Sex recorded at entry, by state.</b>
+                        Band thickness is arrivals; hover a band or a block for exact counts.
+                        The four largest states are named and the rest are pooled; blocks run
+                        from largest to smallest. Source: DOSM <i>arrivals_soe</i>.
+                    </figcaption>
+                </figure>
+
+                <div class="prose" style="margin-top:1.9rem">
+                    <p>
+                        This column is not a tourist count. It records every foreign national
+                        who entered Malaysia, by the state where they crossed, so Johor's
+                        total is dominated by daily commuters and a state's arrivals say more
+                        about its checkpoints than about its hotels.
+                    </p>
+                    <p>
+                        Sabah and Penang are the counter-example: their numbers are smaller,
+                        female-majority, and look far more like the leisure traffic that
+                        tourism marketing imagines. Any claim about what visitors
+                        <span class="lit">spend</span> has to come from the expenditure and
+                        nights surveys, not from this one.
+                    </p>
+                </div>
+
+                <div class="reading">
+                    <b>Reading the chart.</b> Sex is recorded as male or female only, at the
+                    point of entry, so the 14.3 percentage-point spread between Perlis and
+                    Sabah is a description of recorded flows, not of identities.
+                </div>
+
+                <dl class="keys">
+                    <div>
+                        <dt>56.2%</dt>
+                        <dd>of all arrivals recorded as male</dd>
+                    </div>
+                    <div>
+                        <dt>62.9%</dt>
+                        <dd>male share through Perlis</dd>
+                    </div>
+                    <div>
+                        <dt>45.9%</dt>
+                        <dd>male share through Sabah</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- ══ 04 ══ -->
+            <section class="chapter" id="distance">
+                <div class="kicker">
+                    <span class="n">04</span>
+                    <span class="label">Distance</span>
+                    <span class="rule"></span>
+                </div>
+                <h2>Distance predicts arrivals. Income barely matters.</h2>
+                <p class="lede">
+                    Across 69 source countries with 2023 data, log arrivals correlate with
+                    distance at &minus;0.64 and with GDP per person at just +0.16. Rich
+                    countries do not send more people; near countries do.
+                </p>
+
+                <figure>
+                    <div class="chart" id="bubble"></div>
+                    <figcaption>
+                        <span class="fig-n">Fig. 4.</span> <b>Distance, income, and arrivals, 2023.</b>
+                        Horizontal axis: distance from Malaysia in km. Vertical axis: GDP per
+                        capita in USD. Bubble area is total arrivals; the dashed line is
+                        Malaysia's own GDP per capita. Drag the sliders to isolate a distance or
+                        income band. Source: DOSM arrivals, World Bank, distancefromto.net.
+                    </figcaption>
+                </figure>
+
+                <div class="prose" style="margin-top:1.9rem">
+                    <p>
+                        Singapore sits at the near edge with the highest income in the set and
+                        still sends the most people: 14.9 million in 2023. The United States,
+                        15,070 km away on almost the same income per head, sends 267,000. Two
+                        countries with comparable wealth, a 56-fold difference in arrivals.
+                    </p>
+                    <p>
+                        The interesting cases are the ones below Malaysia's own income line:
+                        China, India, Indonesia and the Philippines send volumes that income
+                        alone cannot explain. Cheap fares, diaspora ties and very large
+                        populations do the rest.
+                    </p>
+                </div>
+
+                <div class="reading">
+                    <b>Why this matters.</b> If income drove arrivals, Malaysia would be
+                    marketing to distant rich countries. Because distance dominates, the
+                    realistic growth market is the region itself, and the 2023 record is
+                    mostly a regional one.
+                </div>
+
+                <dl class="keys">
+                    <div>
+                        <dt>&minus;0.64</dt>
+                        <dd>correlation of log arrivals with distance</dd>
+                    </div>
+                    <div>
+                        <dt>+0.16</dt>
+                        <dd>correlation of log arrivals with GDP per capita</dd>
+                    </div>
+                    <div>
+                        <dt>14.9M</dt>
+                        <dd>Singapore arrivals in 2023</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- ══ 05 ══ -->
+            <section class="chapter" id="scoreboard">
+                <div class="kicker">
+                    <span class="n">05</span>
+                    <span class="label">The scoreboard</span>
+                    <span class="rule"></span>
+                </div>
+                <h2>Malaysia took the regional lead the year the region closed</h2>
+                <p class="lede">
+                    From 2016 to 2019 Malaysia ranked third in Southeast Asia for visitor
+                    arrivals, behind Thailand and Singapore. From 2020 it has ranked first,
+                    a position built while every airport in the region was shut.
+                </p>
+
+                <figure>
+                    <div class="chart" id="bump"></div>
+                    <figcaption>
+                        <span class="fig-n">Fig. 5.</span> <b>Arrivals ranking, six Southeast
+                        Asian countries.</b> Rank 1 is at the top. Pick a country from the menu
+                        to thicken its line. Source: Tourism Malaysia, national statistics
+                        offices.
+                    </figcaption>
+                </figure>
+
+                <div class="prose" style="margin-top:1.9rem">
+                    <p>
+                        Read the pandemic years as a record of which borders closed, not of
+                        which destinations people preferred. Thailand's airports were shut to
+                        most arrivals; Malaysia's land frontier with Singapore reopened sooner
+                        and carried commuters throughout.
+                    </p>
+                    <p>
+                        The ranking measures arrivals only. On receipts the order is different
+                        and Malaysia's lead is smaller, which is the subject of the next
+                        chapter.
+                    </p>
+                </div>
+
+                <div class="reading">
+                    <b>A caveat worth keeping.</b> A first place earned by counting
+                    cross-border commuters is a first place in movement, not in tourism.
+                </div>
+            </section>
+
+            <!-- ══ 06 ══ -->
+            <section class="chapter" id="wallet">
+                <div class="kicker">
+                    <span class="n">06</span>
+                    <span class="label">The wallet</span>
+                    <span class="rule"></span>
+                </div>
+                <h2>Shopping pays for the trip</h2>
+                <p class="lede">
+                    Shopping is the largest slice of tourist expenditure in every year on
+                    record: 35.6% in 2019, 43.9% in 2022 and 38.5% in 2023, when it was worth
+                    RM24.2 billion. Accommodation follows at 21.3%, food and drink at 16.9%.
+                </p>
+
+                <figure>
+                    <div class="chart" id="trellis"></div>
+                    <figcaption>
+                        <span class="fig-n">Fig. 6.</span> <b>Share of tourist expenditure by
+                        component.</b> Drag the year slider to narrow the span, and click a
+                        component in the legend to isolate it across years. Source: Tourism
+                        Malaysia expenditure survey.
+                    </figcaption>
+                </figure>
+
+                <div class="prose" style="margin-top:1.9rem">
+                    <p>
+                        The shift during the pandemic is visible in the ring for 2022, when
+                        shopping's share jumped and organised tours collapsed to 2.9%. Travel
+                        that survived the closures was independent and close to home.
+                    </p>
+                    <p>
+                        Prices do part of the work. On the Big Mac index Malaysia sits at
+                        $3.42, cheaper than Thailand, China, South Korea, Singapore and
+                        Australia, and dearer than Indonesia, Vietnam and the Philippines. A
+                        shopping trip here is a regional bargain, and the ledger shows the
+                        region arriving to take it.
+                    </p>
+                </div>
+
+                <figure>
+                    <div class="chart" id="isotype"></div>
+                    <figcaption>
+                        <span class="fig-n">Fig. 7.</span> <b>Big Mac index, top eight arrival
+                        countries, 2023.</b> One mark per $1 of adjusted price. Source: The
+                        Economist, <i>big-mac-data</i>.
+                    </figcaption>
+                </figure>
+
+                <dl class="keys">
+                    <div>
+                        <dt>38.5%</dt>
+                        <dd>of 2023 expenditure went to shopping</dd>
+                    </div>
+                    <div>
+                        <dt>RM24.2B</dt>
+                        <dd>shopping expenditure in 2023</dd>
+                    </div>
+                    <div>
+                        <dt>$3.42</dt>
+                        <dd>adjusted Big Mac price, Malaysia</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- ══ 07 ══ -->
+            <section class="chapter" id="record">
+                <div class="kicker">
+                    <span class="n">07</span>
+                    <span class="label">The record</span>
+                    <span class="rule"></span>
+                </div>
+                <h2>The record was set in a year still accelerating</h2>
+                <p class="lede">
+                    DOSM's completed count for 2024 is 37.96 million foreign arrivals,
+                    an all-time record and 8.3% above the 2019 peak of 35.05 million.
+                    This ledger stops in June at 18.27 million, so 19.69 million arrived
+                    in the second half alone &mdash; more than in the first, and the
+                    strongest six months the country has counted.
+                </p>
+
+                <figure class="milestones">
+                    <div class="rows">
+                        <div class="milestone">
+                            <span class="ms-year">2019</span>
+                            <span class="ms-bar tone-rule"><i style="width:92.3%"></i></span>
+                            <span class="ms-val">35.05M</span>
+                        </div>
+                        <div class="milestone">
+                            <span class="ms-year">2023</span>
+                            <span class="ms-bar tone-brass"><i style="width:80.4%"></i></span>
+                            <span class="ms-val">30.51M</span>
+                        </div>
+                        <div class="milestone">
+                            <span class="ms-year">2024</span>
+                            <span class="ms-bar"><i style="width:100%"></i></span>
+                            <span class="ms-val">37.96M<small>full year</small></span>
+                        </div>
+                        <div class="milestone">
+                            <span class="ms-year">2024 H1</span>
+                            <span class="ms-bar tone-brass"><i style="width:48.1%"></i></span>
+                            <span class="ms-val">18.27M<small>this ledger</small></span>
+                        </div>
+                    </div>
+                    <figcaption>
+                        <span class="fig-n">Fig. 8.</span> <b>Arrivals by year.</b> 2019 and
+                        2024 are DOSM full-year counts; 2023 and the 2024 half-year come from
+                        the monthly records behind Figs 1&ndash;6.
+                    </figcaption>
+                </figure>
+
+                <div class="prose" style="margin-top:1.9rem">
+                    <p>
+                        The gap explains a bias in every chart on this page. Each of the six
+                        2024 months recorded here is between 15% and 47% above the same month
+                        of 2023, and June's 3.52 million is the busiest month in the ledger.
+                        The full-year count confirms that the line kept climbing after the
+                        data stops.
+                    </p>
+                    <p>
+                        Headcount is not yield. Inbound receipts reached RM107 billion in
+                        2024, 19.7% more than in 2023, but arrivals grew faster: <span
+                        class="lit">RM2,819 per arrival</span>, against RM2,930 the year
+                        before. Tourism employment stands at 3.54 million, second only to
+                        2022's 3.61 million. More people came, and each of them left slightly
+                        less behind.
+                    </p>
+                </div>
+
+                <div class="reading">
+                    <b>Why the two numbers disagree.</b> A record built on day-trippers and
+                    cross-border workers raises the count faster than it raises the spend,
+                    which is exactly the pattern in Chapters 1 and 3. Reading the record as
+                    a tourism result would overstate it; reading it as a movement result is
+                    what the data supports.
+                </div>
+
+                <dl class="keys">
+                    <div>
+                        <dt>37.96M</dt>
+                        <dd>full-year 2024 arrivals, an all-time record</dd>
+                    </div>
+                    <div>
+                        <dt>+8.3%</dt>
+                        <dd>above the 2019 peak</dd>
+                    </div>
+                    <div>
+                        <dt>RM2,819</dt>
+                        <dd>receipts per arrival, down from RM2,930 in 2023</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- ══ 08 ══ -->
+            <section class="chapter notes" id="notes">
+                <div class="kicker">
+                    <span class="n">08</span>
+                    <span class="label">Caveats</span>
+                    <span class="rule"></span>
+                </div>
+                <h2>What these numbers cannot tell you</h2>
+
+                <div class="prose">
+                    <p>
+                        Five limits shape every reading above. They are worth stating plainly,
+                        because most of them push in the same direction: this dataset
+                        overstates tourism and understates work.
+                    </p>
+                </div>
+
+                <ol>
+                    <li>
+                        <strong>This ledger ends in June 2024.</strong> The 18.27 million
+                        arrivals it records for 2024 are six months, not a year. DOSM's
+                        completed count is 37.96 million, so nothing here should be doubled
+                        or set against a full year of 2019 without saying which half of the
+                        year is being measured.
+                    </li>
+                    <li>
+                        <strong>Arrivals are not tourists.</strong> The count covers every
+                        foreign national entering, including daily commuters, students and
+                        workers. It says nothing about nights stayed or money spent.
+                    </li>
+                    <li>
+                        <strong>The state is the point of entry.</strong> A visitor who lands
+                        in Johor and travels to Penang is counted in Johor. State totals
+                        describe checkpoints, not destinations.
+                    </li>
+                    <li>
+                        <strong>Small flows are noise.</strong> Some origin countries record
+                        single-digit monthly arrivals. The bubble chart starts at 2023 only,
+                        and correlation coefficients are sensitive to the log transform.
+                    </li>
+                    <li>
+                        <strong>Sex is binary and recorded at entry.</strong> The male/female
+                        split is an administrative field, which is why it is read as a signal
+                        about flows rather than about people.
+                    </li>
+                </ol>
+
+                <div class="sources">
+                    <h3>Sources and data</h3>
+                    <ol>
+                        <li>Department of Statistics Malaysia, foreign arrivals by state of
+                            entry, 2020–2024 — <a href="https://data.gov.my/data-catalogue/arrivals_soe">data.gov.my</a>.</li>
+                        <li>Tourism Malaysia, tourist expenditure by component, 2019–2023.</li>
+                        <li>Tourism Malaysia and national statistics offices, Southeast Asian
+                            arrivals rankings, 2016–2023.</li>
+                        <li>The Economist, Big Mac index — <a href="https://github.com/TheEconomist/big-mac-data">github.com/TheEconomist/big-mac-data</a>.</li>
+                        <li>Malaysia tourism key performance indicators 2024, for the
+                            full-year arrivals (37.96 million), inbound receipts (RM107
+                            billion), employment (3.54 million) and the 2019 baseline used in
+                            Chapter 7 — <a href="https://www.tourism.gov.my/statistics">tourism.gov.my</a>.</li>
+                        <li>Distances: <a href="https://www.distancefromto.net/">distancefromto.net</a>.
+                            Basemap: <a href="https://vega.github.io/vega-datasets/">vega-datasets</a>, Natural Earth.</li>
+                    </ol>
+                    <p style="font-size:0.9rem;color:var(--ink-faint);max-width:34rem">
+                        Charts built with Vega-Lite. Project files and datasets:
+                        <a href="https://github.com/steverahardjo/viz02">github.com/steverahardjo/viz02</a>.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <div class="page-footer-inner">
+            <div>
+                <b>The Arrival Ledger</b><br>
+                Foreign arrivals to Malaysia, January 2020 – June 2024.
+            </div>
+            <div>
+                Data story for FIT3179 Data Visualisation 2.<br>
+                Charts: Vega-Lite 5. Records: DOSM, Tourism Malaysia.
+            </div>
+        </div>
     </footer>
 
-    <script type="text/javascript">
-        var map = "src/js/flow_map.vg.json";
-        var bubble = "src/js/bubblechart.vg.json";
-        var streamgraph = "src/js/timeline.vg.json";
-        var isotype = "src/js/isotype.vg.json";
-        var trellis = "src/js/Trellis_radial.vg.json";
-        var bump = "src/js/bumpchart.vg.json";
-        var sankey = "src/js/sankey.vg.json";
+    <div class="deck-controls" id="deck-controls" aria-hidden="true">
+        <button type="button" id="deck-prev" aria-label="Previous section">&#8249;</button>
+        <span class="deck-count" id="deck-count" role="status">01 / 09</span>
+        <button type="button" id="deck-next" aria-label="Next section">&#8250;</button>
+        <span class="deck-hint" aria-hidden="true">Esc exits</span>
+    </div>
 
-        vegaEmbed('#stream', streamgraph, { "actions": false });
-        vegaEmbed('#bubble', bubble, { "actions": false });
-        vegaEmbed('#bump', bump, { "actions": false });
-        vegaEmbed('#trellis', trellis, { "actions": false });
-        vegaEmbed('#isotype', isotype, { "actions": false });
-        vegaEmbed('#sankey', sankey, { "actions": false });
-
-        // Flow map with sub-region zoom
-        var regionZoom = {
-            "South-eastern Asia":        { center: [105,  5],  scale: 300 },
-            "Eastern Asia":              { center: [115, 35],  scale: 250 },
-            "Southern Asia":             { center: [78,  22],  scale: 280 },
-            "Western Asia":              { center: [45,  28],  scale: 350 },
-            "Central Asia":              { center: [65,  43],  scale: 350 },
-            "Northern Europe":           { center: [10,  60],  scale: 350 },
-            "Western Europe":            { center: [5,   48],  scale: 400 },
-            "Southern Europe":           { center: [12,  42],  scale: 400 },
-            "Eastern Europe":            { center: [30,  52],  scale: 300 },
-            "Northern Africa":           { center: [5,   28],  scale: 350 },
-            "Sub-Saharan Africa":        { center: [25,  -5],  scale: 220 },
-            "Northern America":          { center: [-100, 48], scale: 220 },
-            "Latin America and the Caribbean": { center: [-65, -15], scale: 250 },
-            "Australia and New Zealand": { center: [135, -25], scale: 350 },
-            "Melanesia":                 { center: [165, -12], scale: 400 },
-            "Micronesia":                { center: [160,  5],  scale: 400 },
-            "Polynesia":                 { center: [-150, -15], scale: 350 }
+    <script>
+        /* ─────────────────────────────────────────────────────────────
+           Shared Vega styling: one typeface family, ink-on-sage rules.
+        ───────────────────────────────────────────────────────────── */
+        var vegaConfig = {
+            font: "Newsreader",
+            axis: {
+                labelFont: "Newsreader",
+                titleFont: "Newsreader",
+                labelColor: "#46525c",
+                titleColor: "#17212b",
+                gridColor: "#e7e8e4",
+                domainColor: "#d4d7d2",
+                tickColor: "#d4d7d2",
+                labelFontSize: 11,
+                titleFontSize: 11.5,
+                titleFontWeight: 600,
+                titleAngle: 0,
+                titleAlign: "left",
+                titleAnchor: "start",
+                titlePadding: 8
+            },
+            legend: {
+                labelFont: "Newsreader",
+                titleFont: "Newsreader",
+                labelColor: "#46525c",
+                titleColor: "#17212b",
+                labelFontSize: 11.5,
+                titleFontSize: 11.5,
+                titleFontWeight: 600,
+                symbolStrokeWidth: 1.5
+            },
+            title: { color: "#17212b", font: "Bodoni Moda", fontSize: 15, fontWeight: 400 },
+            view: { stroke: null }
         };
-        var defaultCenter = [105, 4];
-        var defaultScale  = 100;
 
-        vegaEmbed('#map', map, { "actions": false }).then(function(res) {
+        function embed(target, spec) {
+            return vegaEmbed(target, spec, {
+                actions: false,
+                renderer: "svg",
+                config: vegaConfig
+            });
+        }
+
+        /* ── 01. flow map, with sub-region zoom ─────────────────────── */
+        var mapZoom = {
+            all: { center: [105, 4], scale: 100 },
+            sea: { center: [105, 5], scale: 330 },
+            east: { center: [115, 35], scale: 260 },
+            south: { center: [78, 22], scale: 290 },
+            europe: { center: [15, 50], scale: 250 },
+            middle: { center: [45, 28], scale: 360 },
+            africa: { center: [20, 1], scale: 220 },
+            americas: { center: [-70, 12], scale: 200 },
+            oceania: { center: [150, -22], scale: 300 }
+        };
+        var baseMapWidth = 620; // zoom scales were tuned on a 620px map
+
+        embed("#map", "src/js/flow_map.vg.json").then(function (res) {
             var view = res.view;
-            view.addSignalListener('subRegionSel', function(name, value) {
-                var region = value && value['sub-region'];
-                var zoom   = region ? regionZoom[region] : null;
-                var proj   = zoom || { center: defaultCenter, scale: defaultScale };
+            var buttons = Array.prototype.slice.call(document.querySelectorAll(".map-controls button"));
+
+            function frame(key) {
+                var target = mapZoom[key] || mapZoom.all;
+                var k = (view.width() || baseMapWidth) / baseMapWidth;
                 try {
-                    var p = view.projection('projection');
-                    if (p) {
-                        p.center(proj.center).scale(proj.scale);
+                    var projection = view.projection("projection");
+                    if (projection) {
+                        projection.center(target.center).scale(target.scale * k);
                         view.runAsync();
                     }
-                } catch(e) {
-                    // projection not found — ignore
+                } catch (e) {
+                    /* projection lookup unavailable — keep the default framing */
+                }
+                buttons.forEach(function (b) {
+                    b.setAttribute("aria-pressed", b.dataset.region === key ? "true" : "false");
+                });
+            }
+
+            buttons.forEach(function (b) {
+                b.addEventListener("click", function () { frame(b.dataset.region); });
+            });
+            frame("all");
+        });
+
+        /* ── 02–06. remaining figures ───────────────────────────────── */
+        embed("#stream", "src/js/timeline.vg.json");
+        embed("#sankey", "src/js/sankey.vg.json");
+        embed("#bubble", "src/js/bubblechart.vg.json");
+        embed("#bump", "src/js/bumpchart.vg.json");
+        embed("#trellis", "src/js/Trellis_radial.vg.json");
+        embed("#isotype", "src/js/isotype.vg.json");
+
+        /* ─────────────────────────────────────────────────────────────
+           Hero ledger: 54 monthly totals, drawn as one strip.
+        ───────────────────────────────────────────────────────────── */
+        var monthly = [
+            2921701, 1996273, 1064494, 15077, 14278, 14396, 20329, 22209, 22633,
+            22735, 24964, 29884, 35847, 33299, 42420, 37870, 35426, 29601, 31321,
+            31645, 34998, 38540, 42305, 77111, 76490, 68724, 92395, 604513,
+            1036829, 1388751, 1699463, 1807943, 1899695, 2021818, 2047891,
+            2399961, 2234330, 2046695, 2387515, 2281792, 2415681, 2399079,
+            2829235, 2700742, 2717898, 2655705, 2662528, 3177435, 2573326,
+            2792214, 3253196, 2934187, 3198793, 3519356
+        ];
+        var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+        (function drawLedger() {
+            var host = document.getElementById("spark");
+            var tip = document.getElementById("tip");
+            var W = 1000, H = 150, n = monthly.length, gap = 2.2;
+            var barW = (W - gap * (n - 1)) / n;
+            var max = Math.max.apply(null, monthly);
+            var baseline = H - 1.5;
+            var parts = [];
+
+            parts.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly foreign arrivals to Malaysia, January 2020 to June 2024. Peak of 3.52 million in June 2024; low of 14,278 in May 2020.">');
+            parts.push('<line x1="0" y1="' + baseline + '" x2="' + W + '" y2="' + baseline + '" stroke="#a8843f" stroke-opacity="0.5" stroke-width="1"/>');
+
+            monthly.forEach(function (v, i) {
+                var h = Math.max(1.6, (v / max) * (H - 8));
+                var x = i * (barW + gap);
+                var y = baseline - h;
+                var fill = v >= 500000 ? "#a8843f" : "#a3463c";
+                var year = 2020 + Math.floor(i / 12);
+                var label = months[i % 12] + " " + year;
+                var delay = Math.round(i * 7) + "ms";
+                parts.push(
+                    '<rect class="bar" x="' + x.toFixed(2) + '" y="' + y.toFixed(2) +
+                    '" width="' + barW.toFixed(2) + '" height="' + h.toFixed(2) +
+                    '" fill="' + fill + '" style="animation-delay:' + delay +
+                    '" data-m="' + label + '" data-v="' + v + '"/>'
+                );
+            });
+            parts.push("</svg>");
+            host.innerHTML = parts.join("");
+
+            // annotation leaders land on the month boundaries
+            var ledger = document.getElementById("ledger");
+            var shut = document.getElementById("annot-shut");
+            var open = document.getElementById("annot-open");
+            if (shut) shut.style.left = ((2.5 / n) * 100).toFixed(2) + "%";
+            if (open) open.style.left = ((27.5 / n) * 100).toFixed(2) + "%";
+
+            var bars = host.querySelectorAll(".bar");
+            function show(evt) {
+                var bar = evt.currentTarget;
+                var value = Number(bar.dataset.v);
+                tip.innerHTML = "<b>" + bar.dataset.m + "</b> &nbsp;" + value.toLocaleString("en-US") + " arrivals";
+                var box = ledger.getBoundingClientRect();
+                var x = evt.clientX - box.left;
+                var y = evt.clientY - box.top;
+                tip.classList.add("on");
+                var w = tip.offsetWidth;
+                tip.style.left = Math.max(0, Math.min(box.width - w, x - w / 2)) + "px";
+                tip.style.top = Math.max(0, y - tip.offsetHeight - 12) + "px";
+            }
+            bars.forEach(function (bar) {
+                bar.addEventListener("pointerenter", show);
+                bar.addEventListener("pointermove", show);
+                bar.addEventListener("pointerleave", function () { tip.classList.remove("on"); });
+            });
+        })();
+
+        /* ─────────────────────────────────────────────────────────────
+           Reading progress + chapter rail
+        ───────────────────────────────────────────────────────────── */
+        (function scrollUI() {
+            var progress = document.getElementById("progress");
+            var links = Array.prototype.slice.call(document.querySelectorAll(".rail a"));
+            var sections = links
+                .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+                .filter(Boolean);
+
+            function onScroll() {
+                var doc = document.documentElement;
+                var max = doc.scrollHeight - window.innerHeight;
+                var ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+                progress.style.transform = "scaleX(" + ratio + ")";
+
+                var current = null;
+                sections.forEach(function (s) {
+                    if (s.getBoundingClientRect().top <= 140) current = s.id;
+                });
+                links.forEach(function (a) {
+                    a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+                });
+            }
+
+            window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", onScroll);
+            onScroll();
+        })();
+
+        /* ─────────────────────────────────────────────────────────────
+           Slideshow mode: one section per screen, arrow-key navigation
+        ───────────────────────────────────────────────────────────── */
+        (function presentation() {
+            var root = document.documentElement;
+            var switches = Array.prototype.slice.call(document.querySelectorAll(".mode-switch button"));
+            var controls = document.getElementById("deck-controls");
+            var prev = document.getElementById("deck-prev");
+            var next = document.getElementById("deck-next");
+            var counter = document.getElementById("deck-count");
+            var slides = [document.querySelector(".masthead")]
+                .concat(Array.prototype.slice.call(document.querySelectorAll(".chapter")));
+            var current = 0;
+
+            function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+            function mark(i) {
+                current = Math.max(0, Math.min(slides.length - 1, i));
+                counter.textContent = pad(current + 1) + " / " + pad(slides.length);
+                prev.disabled = current === 0;
+                next.disabled = current === slides.length - 1;
+            }
+
+            function go(i) {
+                var t = Math.max(0, Math.min(slides.length - 1, i));
+                slides[t].scrollIntoView({ behavior: "smooth", block: "start" });
+                mark(t);
+            }
+
+            function isPresent() { return root.classList.contains("present"); }
+
+            function nearest() {
+                var idx = 0;
+                slides.forEach(function (s, i) {
+                    if (s.getBoundingClientRect().top <= 140) idx = i;
+                });
+                return idx;
+            }
+
+            function setPresent(on) {
+                root.classList.toggle("present", on);
+                switches.forEach(function (b) {
+                    var isSlides = b.dataset.mode === "slides";
+                    b.setAttribute("aria-pressed", isSlides === on ? "true" : "false");
+                });
+                controls.setAttribute("aria-hidden", on ? "false" : "true");
+                if (on) mark(nearest());
+            }
+
+            switches.forEach(function (b) {
+                b.addEventListener("click", function () { setPresent(b.dataset.mode === "slides"); });
+            });
+            prev.addEventListener("click", function () { go(current - 1); });
+            next.addEventListener("click", function () { go(current + 1); });
+
+            document.addEventListener("keydown", function (e) {
+                var tag = e.target && e.target.tagName;
+                if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+                if (e.key === "p" || e.key === "P") {
+                    setPresent(!isPresent());
+                    return;
+                }
+                if (!isPresent()) return;
+                if (e.key === "ArrowRight" || e.key === "PageDown") {
+                    e.preventDefault();
+                    go(current + 1);
+                } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+                    e.preventDefault();
+                    go(current - 1);
+                } else if (e.key === "Escape") {
+                    setPresent(false);
                 }
             });
-        });
+
+            window.addEventListener("scroll", function () {
+                if (isPresent()) mark(nearest());
+            }, { passive: true });
+
+            mark(0);
+            if (/(^#)(slides|present)$/i.test(window.location.hash)) setPresent(true);
+        })();
     </script>
 </body>
 

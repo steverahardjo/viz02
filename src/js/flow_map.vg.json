@@ -1,26 +1,37 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": {
-    "text": "Flow Map of Foreigners to Malaysia",
-    "fontSize": 20,
-    "color": "#a78bfa"
-  },
+  "title": null,
   "background": "#ffffff",
-  "width": 620,
-  "height": 360,
+  "width": 880,
+  "height": 430,
   "layer": [
     {
       "data": {
         "url": "https://cdn.jsdelivr.net/npm/vega-datasets@v1.29.0/data/world-110m.json",
-        "format": { "type": "topojson", "feature": "countries" }
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
       },
-      "projection": { "type": "equalEarth", "center": [105, 4] },
-      "mark": { "type": "geoshape", "stroke": "#d1d1d6", "fill": "#e5e5ea" }
+      "projection": {
+        "type": "equalEarth",
+        "center": [
+          105,
+          4
+        ]
+      },
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#d8dad6",
+        "fill": "#e6e7e4"
+      }
     },
     {
       "data": {
         "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/grouped_arrivals.csv",
-        "format": { "type": "csv" }
+        "format": {
+          "type": "csv"
+        }
       },
       "transform": [
         {
@@ -28,117 +39,241 @@
           "from": {
             "data": {
               "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/grouped_arrivals.csv",
-              "format": { "type": "csv" }
+              "format": {
+                "type": "csv"
+              }
             },
             "key": "country",
-            "fields": ["longitude", "latitude"]
+            "fields": [
+              "longitude",
+              "latitude"
+            ]
           },
-          "as": ["origin_longitude", "origin_latitude"]
+          "as": [
+            "origin_longitude",
+            "origin_latitude"
+          ]
         },
-        { "calculate": "101.9758", "as": "dest_longitude" },
-        { "calculate": "4.2105", "as": "dest_latitude" },
-        { "filter": { "param": "dateSelection" } },
-        { "filter": { "param": "subRegionSel", "empty": true } }
+        {
+          "calculate": "101.9758",
+          "as": "dest_longitude"
+        },
+        {
+          "calculate": "4.2105",
+          "as": "dest_latitude"
+        },
+        {
+          "filter": {
+            "param": "dateSelection"
+          }
+        },
+        {
+          "filter": "datum.arrivals >= 100"
+        }
       ],
       "params": [
         {
           "name": "dateSelection",
-          "select": { "type": "point", "fields": ["date"] },
+          "select": {
+            "type": "point",
+            "fields": [
+              "date"
+            ]
+          },
           "bind": {
             "input": "select",
             "options": [
-              "Jan 2020", "Feb 2020", "Mar 2020", "Apr 2020",
-              "May 2020", "Jun 2020", "Jul 2020", "Aug 2020",
-              "Sep 2020", "Oct 2020", "Nov 2020", "Dec 2020",
-              "Jan 2021", "Feb 2021", "Mar 2021", "Apr 2021",
-              "May 2021", "Jun 2021", "Jul 2021", "Aug 2021",
-              "Sep 2021", "Oct 2021", "Nov 2021", "Dec 2021",
-              "Jan 2022", "Feb 2022", "Mar 2022", "Apr 2022",
-              "May 2022", "Jun 2022", "Jul 2022", "Aug 2022",
-              "Sep 2022", "Oct 2022", "Nov 2022", "Dec 2022",
-              "Jan 2023", "Feb 2023", "Mar 2023", "Apr 2023",
-              "May 2023", "Jun 2023", "Jul 2023", "Aug 2023",
-              "Sep 2023", "Oct 2023", "Nov 2023", "Dec 2023",
-              "Jan 2024", "Feb 2024", "Mar 2024", "Apr 2024",
-              "May 2024", "Jun 2024"
+              "Jan 2020",
+              "Feb 2020",
+              "Mar 2020",
+              "Apr 2020",
+              "May 2020",
+              "Jun 2020",
+              "Jul 2020",
+              "Aug 2020",
+              "Sep 2020",
+              "Oct 2020",
+              "Nov 2020",
+              "Dec 2020",
+              "Jan 2021",
+              "Feb 2021",
+              "Mar 2021",
+              "Apr 2021",
+              "May 2021",
+              "Jun 2021",
+              "Jul 2021",
+              "Aug 2021",
+              "Sep 2021",
+              "Oct 2021",
+              "Nov 2021",
+              "Dec 2021",
+              "Jan 2022",
+              "Feb 2022",
+              "Mar 2022",
+              "Apr 2022",
+              "May 2022",
+              "Jun 2022",
+              "Jul 2022",
+              "Aug 2022",
+              "Sep 2022",
+              "Oct 2022",
+              "Nov 2022",
+              "Dec 2022",
+              "Jan 2023",
+              "Feb 2023",
+              "Mar 2023",
+              "Apr 2023",
+              "May 2023",
+              "Jun 2023",
+              "Jul 2023",
+              "Aug 2023",
+              "Sep 2023",
+              "Oct 2023",
+              "Nov 2023",
+              "Dec 2023",
+              "Jan 2024",
+              "Feb 2024",
+              "Mar 2024",
+              "Apr 2024",
+              "May 2024",
+              "Jun 2024"
             ],
             "name": "Month "
-          }
-        },
-        {
-          "name": "subRegionSel",
-          "select": { "type": "point", "fields": ["sub-region"] },
-          "bind": {
-            "input": "select",
-            "options": [
-              "South-eastern Asia", "Eastern Asia", "Southern Asia",
-              "Western Asia", "Central Asia",
-              "Northern Europe", "Western Europe", "Southern Europe", "Eastern Europe",
-              "Northern Africa", "Sub-Saharan Africa",
-              "Northern America", "Latin America and the Caribbean",
-              "Australia and New Zealand", "Melanesia", "Micronesia", "Polynesia"
-            ],
-            "name": "Sub-Region "
+          },
+          "value": {
+            "date": "Jun 2024"
           }
         }
       ],
-      "mark": { "type": "rule", "color": "#7c3aed", "opacity": 0.5 },
+      "mark": {
+        "type": "rule",
+        "color": "#4a6580",
+        "opacity": 0.42,
+        "clip": true
+      },
       "encoding": {
-        "longitude": { "field": "origin_longitude", "type": "quantitative" },
-        "latitude": { "field": "origin_latitude", "type": "quantitative" },
-        "longitude2": { "field": "dest_longitude" },
-        "latitude2": { "field": "dest_latitude" }
+        "longitude": {
+          "field": "origin_longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "origin_latitude",
+          "type": "quantitative"
+        },
+        "longitude2": {
+          "field": "dest_longitude"
+        },
+        "latitude2": {
+          "field": "dest_latitude"
+        }
       }
     },
     {
       "data": {
         "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/grouped_arrivals.csv",
-        "format": { "type": "csv" }
+        "format": {
+          "type": "csv"
+        }
       },
       "transform": [
         {
-          "aggregate": [{ "op": "sum", "field": "arrivals", "as": "total_arrivals" }],
-          "groupby": ["country", "date", "sub-region"]
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "arrivals",
+              "as": "total_arrivals"
+            }
+          ],
+          "groupby": [
+            "country",
+            "date",
+            "sub-region"
+          ]
         },
         {
           "lookup": "country",
           "from": {
             "data": {
               "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/grouped_arrivals.csv",
-              "format": { "type": "csv" }
+              "format": {
+                "type": "csv"
+              }
             },
             "key": "country",
-            "fields": ["longitude", "latitude"]
+            "fields": [
+              "longitude",
+              "latitude"
+            ]
           },
-          "as": ["origin_longitude", "origin_latitude"]
+          "as": [
+            "origin_longitude",
+            "origin_latitude"
+          ]
         },
-        { "filter": { "param": "dateSelection" } },
-        { "filter": { "param": "subRegionSel", "empty": true } }
+        {
+          "filter": {
+            "param": "dateSelection"
+          }
+        }
       ],
-      "mark": { "type": "circle", "size": 120, "opacity": 0.85, "stroke": "#ffffff", "strokeWidth": 0.5 },
+      "mark": {
+        "type": "circle",
+        "size": 120,
+        "opacity": 0.85,
+        "stroke": "#ffffff",
+        "strokeWidth": 0.5,
+        "clip": true
+      },
       "encoding": {
-        "longitude": { "field": "origin_longitude", "type": "quantitative" },
-        "latitude": { "field": "origin_latitude", "type": "quantitative" },
+        "longitude": {
+          "field": "origin_longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "origin_latitude",
+          "type": "quantitative"
+        },
         "color": {
-          "field": "total_arrivals", "type": "quantitative",
+          "field": "total_arrivals",
+          "type": "quantitative",
           "scale": {
             "type": "log",
             "scheme": "orangered"
           },
-          "legend": { "title": "Total Arrivals", "labelFontSize": 11, "titleFontSize": 12 }
+          "legend": {
+            "title": "Total Arrivals",
+            "labelFontSize": 11,
+            "titleFontSize": 12
+          }
         },
         "tooltip": [
-          { "field": "country", "type": "nominal", "title": "Country" },
-          { "field": "total_arrivals", "type": "quantitative", "title": "Arrivals", "format": ",.0f" },
-          { "field": "sub-region", "type": "nominal", "title": "Sub-Region" }
+          {
+            "field": "country",
+            "type": "nominal",
+            "title": "Country"
+          },
+          {
+            "field": "total_arrivals",
+            "type": "quantitative",
+            "title": "Arrivals",
+            "format": ",.0f"
+          },
+          {
+            "field": "sub-region",
+            "type": "nominal",
+            "title": "Sub-Region"
+          }
         ]
-      }
+      },
+      "params": []
     }
   ],
   "config": {
     "axis": {
-      "labelColor": "#636366", "titleColor": "#636366",
-      "gridColor": "#e5e5ea", "domainColor": "#e5e5ea"
+      "labelColor": "#5a6570",
+      "titleColor": "#5a6570",
+      "gridColor": "#e6e7e4",
+      "domainColor": "#e6e7e4"
     }
   }
 }

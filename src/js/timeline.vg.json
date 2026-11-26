@@ -1,34 +1,39 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": {
-    "text": "Average Overall Arrivals by Sub-Region to Malaysia",
-    "fontSize": 20,
-    "anchor": "middle",
-    "fontWeight": "bold",
-    "color": "#a78bfa"
-  },
+  "description": "Monthly foreign arrivals to Malaysia by sub-region, 2020-2024",
   "background": "#ffffff",
-  "width": 750,
-  "height": 450,
+  "width": 880,
+  "height": 440,
   "data": {
-    "url": "https://raw.githubusercontent.com/steverahardjo/viz02/refs/heads/main/src/dataset/streamgraph.csv",
+    "url": "src/dataset/arrivals_by_region_monthly.csv",
     "format": {
-      "type": "csv"
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "arrivals": "number"
+      }
     }
   },
   "layer": [
     {
       "params": [
         {
-          "name": "all",
-          "select": { "type": "point", "fields": ["sub-region"] },
+          "name": "only",
+          "select": {
+            "type": "point",
+            "fields": [
+              "region"
+            ]
+          },
           "bind": "legend"
         }
       ],
       "mark": {
         "type": "area",
         "interpolate": "monotone",
-        "line": true,
+        "line": {
+          "strokeWidth": 1
+        },
         "stroke": "#ffffff"
       },
       "encoding": {
@@ -38,86 +43,187 @@
           "axis": {
             "title": null,
             "grid": false,
-            "tickCount": 40,
-            "labelFontSize": 12
+            "tickCount": 9,
+            "labelFontSize": 11,
+            "format": "%b %y"
           }
         },
         "y": {
           "aggregate": "sum",
           "field": "arrivals",
           "type": "quantitative",
+          "stack": "zero",
           "axis": {
-            "title": "Arrivals",
-            "titleFontSize": 14
-          },
-          "stack": "zero"
+            "format": "~s",
+            "tickCount": 6,
+            "gridDash": [
+              2,
+              3
+            ],
+            "title": null
+          }
         },
         "color": {
-          "field": "sub-region",
+          "field": "region",
           "type": "nominal",
+          "sort": [
+            "South-eastern Asia",
+            "Eastern Asia",
+            "Southern Asia",
+            "Northern Europe",
+            "Western Europe",
+            "Australia and New Zealand",
+            "Other regions"
+          ],
           "scale": {
-            "scheme": "category20"
+            "domain": [
+              "South-eastern Asia",
+              "Eastern Asia",
+              "Southern Asia",
+              "Northern Europe",
+              "Western Europe",
+              "Australia and New Zealand",
+              "Other regions"
+            ],
+            "range": [
+              "#a8843f",
+              "#1f5673",
+              "#4f7a5a",
+              "#a3463c",
+              "#6d5f8c",
+              "#2b6e73",
+              "#b9b6a8"
+            ]
           },
           "legend": {
-            "title": "Sub-Region",
-            "labelFontSize": 12,
-            "titleFontSize": 14
+            "title": "Sub-region",
+            "labelFontSize": 11.5,
+            "titleFontSize": 11.5,
+            "symbolType": "square",
+            "symbolSize": 90
           }
         },
         "opacity": {
-          "condition": { "param": "all", "value": 1 },
-          "value": 0.1
+          "condition": {
+            "param": "only",
+            "value": 1
+          },
+          "value": 0.18
         },
         "tooltip": [
-          { "field": "date", "type": "temporal", "title": "Date" },
-          { "field": "arrivals", "type": "quantitative", "title": "Arrivals", "format": ",.0f" },
-          { "field": "sub-region", "type": "nominal", "title": "Sub-Region" }
+          {
+            "field": "date",
+            "type": "temporal",
+            "title": "Month",
+            "format": "%b %Y"
+          },
+          {
+            "field": "region",
+            "type": "nominal",
+            "title": "Sub-region"
+          },
+          {
+            "field": "arrivals",
+            "type": "quantitative",
+            "title": "Arrivals",
+            "format": ",.0f"
+          }
         ]
       }
     },
     {
       "data": {
         "values": [
-          { "Date": "2020-03-11", "Event": "WHO declares COVID-19 a global pandemic." },
-          { "Date": "2022-04-01", "Event": "Malaysia reopens borders after COVID-19 restrictions." },
-          { "Date": "2022-02-24", "Event": "Beginning of the Russo-Ukrainian War." },
-          { "Date": "2022-02-01", "Event": "Lunar New Year" },
-          { "Date": "2022-06-22", "Event": "Start of Summer Holiday" },
-          { "Date": "2023-01-22", "Event": "Lunar New Year" },
-          { "Date": "2023-06-21", "Event": "Start of Summer Holiday" }
+          {
+            "Date": "2020-03-18",
+            "Event": "Movement Control Order",
+            "Y": 3280000
+          },
+          {
+            "Date": "2022-04-01",
+            "Event": "Borders reopen",
+            "Y": 3280000
+          }
         ]
       },
       "mark": {
         "type": "rule",
-        "color": "#e11d48",
-        "strokeWidth": 3,
-        "strokeDash": [4, 4]
+        "color": "#a3463c",
+        "strokeWidth": 1.4,
+        "strokeDash": [
+          4,
+          4
+        ]
       },
       "encoding": {
         "x": {
           "field": "Date",
-          "type": "temporal",
-          "axis": {
-            "titleFontSize": 10
-          }
+          "type": "temporal"
         },
         "tooltip": [
-          { "field": "Date", "type": "temporal", "title": "Date" },
-          { "field": "Event", "type": "ordinal", "title": "Event:" }
+          {
+            "field": "Date",
+            "type": "temporal",
+            "title": "Date",
+            "format": "%d %b %Y"
+          },
+          {
+            "field": "Event",
+            "type": "nominal",
+            "title": "Event"
+          }
         ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "Date": "2020-03-18",
+            "Event": "MCO, 18 Mar 2020",
+            "Y": 3280000
+          },
+          {
+            "Date": "2022-04-01",
+            "Event": "Borders reopen, 1 Apr 2022",
+            "Y": 3280000
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 6,
+        "fontSize": 11.5,
+        "color": "#a3463c"
+      },
+      "encoding": {
+        "x": {
+          "field": "Date",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "Y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "Event",
+          "type": "nominal"
+        }
       }
     }
   ],
   "config": {
     "axis": {
-      "labelColor": "#636366",
-      "titleColor": "#636366",
-      "gridColor": "#e5e5ea",
-      "domainColor": "#e5e5ea"
+      "labelColor": "#46525c",
+      "titleColor": "#17212b",
+      "gridColor": "#e7e8e4",
+      "domainColor": "#d4d7d2"
     },
     "legend": {
-      "labelColor": "#636366",
-      "titleColor": "#636366"
+      "labelColor": "#46525c",
+      "titleColor": "#17212b"
     },
     "mark": {
       "invalid": null
